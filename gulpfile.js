@@ -122,10 +122,6 @@ function watchStyles() {
   gulp.watch([ '_sass/*.scss' ], styles);
 }
 
-function watch() {
-  gulp.parallel(watchData, watchMarkup, watchScripts, watchStyles);
-}
-
 var compile = gulp.parallel(styles, stylesVendors, scripts, scriptsVendors);
 var serve = gulp.series(compile, jekyll, browserSyncServe);
 var watch = gulp.parallel(watchData, watchMarkup, watchScripts, watchStyles);
@@ -135,3 +131,8 @@ var watch = gulp.parallel(watchData, watchMarkup, watchScripts, watchStyles);
  * compile the Jekyll site, launch BrowserSync & watch files.
  */
 gulp.task('default', gulp.parallel(serve, watch));
+
+/**
+ * `npm run prod` compiles and minifies CSS/JS into assets/ without serving.
+ */
+gulp.task('build', compile);

@@ -1,37 +1,31 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2b2d2f">
+  <script>document.documentElement.classList.add('js');</script>
 
-  <title>{{ site.title }} - {{ site.subtitle }}</title>
-  <meta name="description" content="{{ site.description }}">
+  {% seo %}
 
-  <link rel="apple-touch-icon" sizes="180x180" href="{{ " /assets/favicon/logo.png" | prepend: site.baseurl }}">
-  <link rel="icon" type="image/png" sizes="32x32" href="{{ " /assets/favicon/logo.png" | prepend: site.baseurl }}">
-  <link rel="icon" type="image/png" sizes="16x16" href="{{ " /assets/favicon/logo.png" | prepend: site.baseurl }}">
-  <link rel="manifest" href="{{ " /assets/favicon/site.webmanifest" | prepend: site.baseurl }}">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/favicon/favicon-32x32.png' | relative_url }}">
+  <link rel="icon" type="image/png" sizes="16x16" href="{{ '/assets/favicon/favicon-16x16.png' | relative_url }}">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ '/assets/favicon/apple-touch-icon.png' | relative_url }}">
+  <link rel="manifest" href="{{ '/assets/favicon/site.webmanifest' | relative_url }}">
 
-  <link rel="stylesheet" href="{{ " /assets/css/main.min.css" | prepend: site.baseurl }}">
-  <link rel="stylesheet" href="{{ " /assets/css/vendors.min.css" | prepend: site.baseurl }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/css/main.min.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/vendors.min.css' | relative_url }}">
 
-  <script src="{{ " /assets/js/vendors.min.js" | prepend: site.baseurl }}"></script>
-  <script src="{{ " /assets/js/app.min.js" | prepend: site.baseurl }}"></script>
+  <script defer src="{{ '/assets/js/vendors.min.js' | relative_url }}"></script>
+  <script defer src="{{ '/assets/js/app.min.js' | relative_url }}"></script>
 </head>
 
 <body>
-  <div id="preloader">
-    <div class="load">
-      <hr />
-      <hr />
-      <hr />
-      <hr />
-    </div>
-  </div>
   {% include landing-page.html %}
-  <div class="layout">
+  <main class="layout" id="main">
     {%if site.show_aboutme_card %}
     <section class="card neumorphism-card-big">
       {% include section-aboutme.html %}
@@ -68,7 +62,7 @@
       {% include section-contact.html %}
     </section>
     {% endif %}
-  </div>
+  </main>
   {% include footer.html %}
 </body>
 
