@@ -62,7 +62,7 @@
 
   .project-date {
     font-size: 0.8rem;
-    color: rgba(255, 255, 255, 0.5);
+    color: rgba(255, 255, 255, 0.65);
     margin-bottom: 12px;
   }
 
@@ -185,7 +185,7 @@
 
 <div class="articles-premium">
   <div class="articles-header">
-    <h1 class="title"><span>Makaleler</span></h1>
+    <h2 class="title"><span>Makaleler</span></h2>
     <p style="color: rgba(255,255,255,0.6); margin-top: 10px;">Medium'daki son teknik yazılarım</p>
   </div>
 
@@ -325,9 +325,22 @@
     }
 
     function stripHtml(html) {
-      const tmp = document.createElement('div');
-      tmp.innerHTML = html;
-      return tmp.textContent || tmp.innerText || '';
+      // DOMParser does not run scripts or load images, unlike innerHTML on a live element
+      const doc = new DOMParser().parseFromString(html || '', 'text/html');
+      return doc.body.textContent || '';
+    }
+
+    function escapeHtml(text) {
+      return String(text == null ? '' : text)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function safeUrl(url) {
+      return /^https:\/\//i.test(url || '') ? url : '#';
     }
 
     function truncateText(text, maxLength) {
@@ -354,18 +367,18 @@
         return `
         <div class="project-card" data-aos="fade-up" data-aos-delay="${index * 50}">
           <div class="project-header">
-            <span class="project-icon">📝</span>
-            <h3 class="project-title">${article.title}</h3>
+            <span class="project-icon" aria-hidden="true">📝</span>
+            <h3 class="project-title">${escapeHtml(article.title)}</h3>
           </div>
-          <p class="project-date">📅 ${date}</p>
-          <p class="project-description">${description}</p>
+          <p class="project-date">📅 ${escapeHtml(date)}</p>
+          <p class="project-description">${escapeHtml(description)}</p>
           ${tags.length > 0 ? `
             <div class="project-tags">
-              ${tags.map(tag => `<span class="project-tag">${tag}</span>`).join('')}
+              ${tags.map(tag => `<span class="project-tag">${escapeHtml(tag)}</span>`).join('')}
             </div>
           ` : ''}
           <div class="project-links">
-            <a href="${article.link}" target="_blank" rel="noreferrer" class="project-link medium">
+            <a href="${escapeHtml(safeUrl(article.link))}" target="_blank" rel="noopener noreferrer" class="project-link medium">
               <svg viewBox="0 0 24 24" fill="currentColor">
                 <path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12z"/>
               </svg>

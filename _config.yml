@@ -4,8 +4,27 @@
 # title: This will be displayed as the website's name in your browser tab.
 title: Selim Erdinç
 subtitle: Zihninizi kodlarla özgür bırakın.
-# description: This will be meta HTML tag content. This can be ignored.
-description: Zihninizi kodlarla özgür bırakın.
+# description: This will be meta HTML tag content (search results, link previews).
+description: Selim Erdinç - Test Otomasyon Mühendisi. Python, Playwright, Appium ve AI destekli QA araçları (Scryno, Red Pather, VeloxCase), teknik makaleler ve açık kaynak projeler.
+# tagline: Shown after the site title in the browser tab
+tagline: Test Otomasyon Mühendisi
+# url: The public address of the site (used for canonical links, sitemap, social previews)
+url: "https://selimerdinc.com"
+lang: tr_TR
+locale: tr_TR
+twitter:
+  card: summary_large_image
+logo: /assets/favicon/android-chrome-512x512.png
+author:
+  name: Selim Erdinç
+  url: "https://selimerdinc.com"
+social:
+  name: Selim Erdinç
+  links:
+    - https://github.com/selimerdinc
+    - https://www.linkedin.com/in/selimerdinc
+    - https://medium.com/@selimerdinc
+    - https://instagram.com/erdincselim
 # baseurl: The subpath of your site
 # > set this to "", if you renamed the repository to <user>.github.io
 baseurl: ""
@@ -120,23 +139,42 @@ projects:
     # - repo1-to-be-excluded
     # - repo2-to-be-excluded
 
-# GOOGLE-ANALYTICS
-# Set the id, if you want to track your website with Google Analytics
-# > set this to "", if you do not want to track with Google Analytics
-google-analytics:
-  id: "UA-158757509-2"
+# GOOGLE-ANALYTICS (GA4)
+# Set your GA4 measurement id (starts with "G-") to enable Google Analytics.
+# > leave it empty to disable tracking. Old "UA-" ids no longer work (Universal Analytics was shut down in 2024).
+google_analytics_id: ""
 
 ### END OF VALUES YOU SHOULD CHANGE ###
 
+# Default preview image for social media shares (1200x630)
+defaults:
+  - scope:
+      path: ""
+    values:
+      image:
+        path: /assets/img/og-image.jpg
+        width: 1200
+        height: 630
+        alt: Selim Erdinç - Test Otomasyon Mühendisi
+
 plugins:
-  - "jekyll-github-metadata"
+  - jekyll-github-metadata
+  - jekyll-seo-tag
+  - jekyll-sitemap
 
 exclude:
-  [
-    "_assets",
-    "Gemfile",
-    "Gemfile.lock",
-    "gulpfile.js",
-    "node_modules",
-    "package.json",
-  ]
+  - _assets
+  - Gemfile
+  - Gemfile.lock
+  - gulpfile.js
+  - node_modules
+  - package.json
+  - package-lock.json
+  - yarn.lock
+  - Dockerfile
+  - docker-compose.yml
+  - README.md
+  - LICENSE
+  - docs
+  - vendor
+  - .idea

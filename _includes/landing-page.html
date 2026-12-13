@@ -14,12 +14,6 @@
     right: 0 !important;
   }
 
-  /* Hide particles.js - using QA-themed floating text instead */
-  #landing canvas,
-  #landing .particles-js-canvas-el {
-    display: none !important;
-  }
-
   /* QA-Themed Floating Elements */
   .qa-floating-bg {
     position: absolute;
@@ -132,13 +126,15 @@
     width: 100%;
     max-width: 900px;
     padding: 20px;
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
     align-items: center;
   }
 
   /* Premium Typography */
-  .landing-title h1 {
+  .landing-title h1,
+  .landing-title .landing-role {
     font-size: 2.5rem;
     font-weight: 300;
     letter-spacing: 1px;
@@ -151,7 +147,8 @@
   }
 
   @media (max-width: 768px) {
-    .landing-title h1 {
+    .landing-title h1,
+    .landing-title .landing-role {
       font-size: 1.8rem;
     }
 
@@ -256,6 +253,7 @@
   }
 
   .scroll-mouse {
+    display: block;
     width: 26px;
     height: 42px;
     border: 2px solid rgba(255, 255, 255, 0.3);
@@ -304,20 +302,15 @@
 
   .scroll-text {
     font-size: 0.75rem;
-    color: rgba(255, 255, 255, 0.4);
+    color: rgba(255, 255, 255, 0.65);
     letter-spacing: 2px;
     text-transform: uppercase;
-  }
-
-  /* Particles Enhancement */
-  #landing canvas {
-    opacity: 0.6;
   }
 </style>
 
 <div id="landing">
   <!-- QA-Themed Floating Background -->
-  <div class="qa-floating-bg">
+  <div class="qa-floating-bg" aria-hidden="true">
     <span class="qa-float success" style="left: 5%; font-size: 1.5rem; animation-delay: 0s;">200</span>
     <span class="qa-float error" style="left: 15%; font-size: 2rem; animation-delay: 2s;">404</span>
     <span class="qa-float success" style="left: 25%; font-size: 1.2rem; animation-delay: 4s;">✓</span>
@@ -339,10 +332,11 @@
     <h1>Merhaba, Ben
       <span class="highlight-title">{{site.username}}</span>,
     </h1>
-    <h1>
-      <span id="txt-rotate" data-period="2000" data-rotate='["{{site.typing_text}}", "Aşağıya kaydırarak devam edin."]'>
-      </span>
-    </h1>
+    <p class="landing-role">
+      <span class="sr-only">{{site.typing_text}}</span>
+      <span id="txt-rotate" aria-hidden="true" data-period="2000"
+        data-rotate='["{{site.typing_text}}", "Aşağıya kaydırarak devam edin."]'><span class="wrap">{{site.typing_text}}</span></span>
+    </p>
     <div class="landing-icons">
       {% if site.email != null %}
       <a class="social-link email" aria-label="My E-Mail" href="mailto:{{site.email}}">
@@ -351,8 +345,7 @@
         </svg>
         <div class="social">
           <svg class="social-svg" viewBox="0 0 48 48">
-            <use x="12" y="12" width="24" height="24" viewBox="0 0 48 48" xlink:href="{{ "
-              /assets/img/solid.svg#envelope" | prepend: site.baseurl }}"></use>
+            <use x="12" y="12" width="24" height="24" viewBox="0 0 48 48" href="{{ '/assets/img/icons.svg#envelope' | relative_url }}"></use>
           </svg>
         </div>
         <span class="label">E-Mail</span>
@@ -367,8 +360,7 @@
         </svg>
         <div class="social">
           <svg class="social-svg" viewBox="0 0 48 48">
-            <use x="12" y="12" width="24" height="24" viewBox="0 0 48 48" xlink:href="{{ "
-              /assets/img/brands.svg#github" | prepend: site.baseurl }}"></use>
+            <use x="12" y="12" width="24" height="24" viewBox="0 0 48 48" href="{{ '/assets/img/icons.svg#github' | relative_url }}"></use>
           </svg>
         </div>
         <span class="label">GitHub</span>
@@ -383,8 +375,7 @@
         </svg>
         <div class="social">
           <svg class="social-svg" viewBox="0 0 48 48">
-            <use x="12" y="12" width="24" height="24" viewBox="0 0 48 48" xlink:href="{{ "
-              /assets/img/brands.svg#instagram" | prepend: site.baseurl }}"></use>
+            <use x="12" y="12" width="24" height="24" viewBox="0 0 48 48" href="{{ '/assets/img/icons.svg#instagram' | relative_url }}"></use>
           </svg>
         </div>
         <span class="label">Instagram</span>
@@ -399,14 +390,14 @@
         </svg>
         <div class="social">
           <svg class="social-svg" viewBox="0 0 48 48">
-            <use x="12" y="12" width="24" height="24" viewBox="0 0 48 48" xlink:href="{{ "
-              /assets/img/brands.svg#linkedin-in" | prepend: site.baseurl }}"></use>
+            <use x="12" y="12" width="24" height="24" viewBox="0 0 48 48" href="{{ '/assets/img/icons.svg#linkedin-in' | relative_url }}"></use>
           </svg>
         </div>
         <span class="label">LinkedIn</span>
       </a>
       {% endif %}
 
+      {% if site.medium_username %}
       <a class="social-link medium" aria-label="My Medium" target="_blank" rel="noreferrer"
         href="https://medium.com/@{{site.medium_username}}">
         <svg viewBox="0 0 200 200" class="circle">
@@ -414,19 +405,19 @@
         </svg>
         <div class="social">
           <svg class="social-svg" viewBox="0 0 48 48">
-            <use x="12" y="12" width="24" height="24" viewBox="0 0 48 48" xlink:href="{{ "
-              /assets/img/brands.svg#medium" | prepend: site.baseurl }}"></use>
+            <use x="12" y="12" width="24" height="24" viewBox="0 0 48 48" href="{{ '/assets/img/icons.svg#medium' | relative_url }}"></use>
           </svg>
         </div>
         <span class="label">Medium</span>
       </a>
+      {% endif %}
 
     </div>
   </div>
 
   <!-- Scroll Indicator -->
-  <div class="scroll-down">
-    <div class="scroll-mouse"></div>
+  <a class="scroll-down" href="#main" aria-label="İçeriğe geç">
+    <span class="scroll-mouse" aria-hidden="true"></span>
     <span class="scroll-text">Aşağı Kaydır</span>
-  </div>
+  </a>
 </div>

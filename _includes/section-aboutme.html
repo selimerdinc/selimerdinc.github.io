@@ -123,7 +123,7 @@
 
     .highlight-item .text-desc {
         font-size: 0.8rem;
-        color: rgba(255, 255, 255, 0.5);
+        color: rgba(255, 255, 255, 0.65);
     }
 
     .about-buttons {
@@ -223,7 +223,7 @@
 
     .stat-card .stat-label {
         font-size: 0.8rem;
-        color: rgba(255, 255, 255, 0.5);
+        color: rgba(255, 255, 255, 0.65);
     }
 
     .stat-card.current-work {
@@ -258,7 +258,7 @@
 {% assign current_year = 'now' | date: '%Y' | plus: 0 %}
 {% assign years_exp = current_year | minus: start_year %}
 
-<h1 class="title">{{site.about_me_title}}</h1>
+<h2 class="title">{{site.about_me_title}}</h2>
 
 <div class="about-section">
     <div class="about-main">
