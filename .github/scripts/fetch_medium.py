@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fetch the latest Medium posts and write them to _data/articles.json.
 
-Runs in the "Update Medium articles" workflow. Uses only the standard library.
+Runs in the "Update site data" workflow. Uses only the standard library.
 
     python3 .github/scripts/fetch_medium.py              # fetch from Medium
     python3 .github/scripts/fetch_medium.py --file feed.xml  # parse a saved feed (for testing)

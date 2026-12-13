@@ -71,7 +71,17 @@
 .sc-version {
     margin-top: 18px;
     font-size: 0.85rem;
-    color: #777;
+    color: #9a9a9a;
+
+    a {
+        color: inherit;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+    }
+
+    a:hover {
+        color: #fff;
+    }
 }
 
 .sc-security-note {

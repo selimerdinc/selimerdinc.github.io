@@ -6,7 +6,7 @@
 
   {%- comment -%}
     Articles come from _data/articles.json, refreshed daily by the
-    "Update Medium articles" workflow (.github/workflows/medium.yml).
+    "Update site data" workflow (.github/workflows/site-data.yml).
   {%- endcomment %}
   <div class="projects-grid" id="medium-articles">
     {% for article in site.data.articles %}
