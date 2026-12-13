@@ -19,6 +19,7 @@ $card-bg-color: linear-gradient(145deg,
     rgba(115, 115, 115, 0.15) 15%,
     rgba(43, 45, 47, 1) 80%);
 $primary-color: #ff073a;
+$scryno-color: #6366f1;
 
 /* General */
 
@@ -888,3 +889,15 @@ a {
     bottom: 0;
   }
 }
+
+/* Sections (in page order: later sections win on equal specificity) */
+
+@import "sections/landing";
+@import "sections/aboutme";
+@import "sections/skills";
+@import "sections/timeline";
+@import "sections/projects";
+@import "sections/articles";
+@import "sections/scryno";
+@import "sections/redpather";
+@import "sections/contact";

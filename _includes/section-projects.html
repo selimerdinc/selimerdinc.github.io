@@ -1,315 +1,54 @@
-<style>
-  .projects-premium {
-    max-width: 1100px;
-    margin: 0 auto;
-  }
-
-  .projects-header {
-    text-align: center;
-    margin-bottom: 40px;
-  }
-
-  .projects-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: 25px;
-  }
-
-  .project-card {
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%);
-    border-radius: 20px;
-    padding: 28px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    transition: all 0.3s ease;
-    display: flex;
-    flex-direction: column;
-    min-height: 300px;
-  }
-
-  .project-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-    border-color: rgba(255, 7, 58, 0.3);
-  }
-
-  .project-header {
-    display: flex;
-    align-items: flex-start;
-    gap: 15px;
-    margin-bottom: 18px;
-  }
-
-  .project-icon {
-    font-size: 2.5rem;
-    line-height: 1;
-  }
-
-  .project-logo {
-    width: 48px;
-    height: 48px;
-    border-radius: 12px;
-    object-fit: contain;
-    background: rgba(255, 255, 255, 0.05);
-    padding: 6px;
-  }
-
-  .project-title {
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: #fff;
-    line-height: 1.4;
-    flex: 1;
-  }
-
-  .project-subtitle {
-    font-size: 0.85rem;
-    color: rgba(255, 255, 255, 0.65);
-    margin-top: 4px;
-  }
-
-  .project-description {
-    font-size: 0.9rem;
-    color: rgba(255, 255, 255, 0.7);
-    line-height: 1.7;
-    margin-bottom: 20px;
-    flex: 1;
-  }
-
-  .project-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 20px;
-  }
-
-  .project-tag {
-    background: rgba(255, 7, 58, 0.12);
-    color: #ff073a;
-    padding: 6px 12px;
-    border-radius: 20px;
-    font-size: 0.75rem;
-    font-weight: 600;
-  }
-
-  .project-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: auto;
-    padding-top: 15px;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-  }
-
-  .project-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 18px;
-    border-radius: 10px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    text-decoration: none;
-    transition: all 0.3s ease;
-  }
-
-  .project-link.github {
-    background: rgba(255, 255, 255, 0.08);
-    color: #fff;
-  }
-
-  .project-link.github:hover {
-    background: #fff;
-    color: #000;
-  }
-
-  .project-link.download {
-    background: linear-gradient(135deg, #ff073a 0%, #ff3d5a 100%);
-    color: #fff;
-  }
-
-  .project-link.download:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(255, 7, 58, 0.4);
-  }
-
-  .project-link svg {
-    width: 16px;
-    height: 16px;
-  }
-
-  .project-status {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 0.75rem;
-    color: #22c55e;
-    margin-bottom: 15px;
-  }
-
-  .project-status .dot {
-    width: 8px;
-    height: 8px;
-    background: #22c55e;
-    border-radius: 50%;
-    animation: pulse 2s infinite;
-  }
-
-  @keyframes pulse {
-
-    0%,
-    100% {
-      opacity: 1;
-    }
-
-    50% {
-      opacity: 0.5;
-    }
-  }
-</style>
-
 <div class="projects-premium">
   <div class="projects-header">
     <h2 class="title"><span>{{site.projects_title}}</span></h2>
-    <p style="color: rgba(255,255,255,0.6); margin-top: 10px;">Açık kaynak projelerim ve araçlarım</p>
+    <p class="projects-intro">Açık kaynak projelerim ve araçlarım</p>
   </div>
 
   <div class="projects-grid">
-    <!-- Scryno -->
-    <div class="project-card" data-aos="fade-up">
+    {% for project in site.data.projects %}
+    {%- assign delay = forloop.index0 | minus: 1 | times: 100 -%}
+    <div class="project-card{% if project.accent %} accent-{{ project.accent }}{% endif %}" data-aos="fade-up"{% if delay > 0 %} data-aos-delay="{{ delay }}"{% endif %}>
       <div class="project-header">
-        <img src="{{ '/assets/img/scryno-icon.webp' | relative_url }}" width="256" height="256" loading="lazy" decoding="async" alt="Scryno" class="project-logo">
+        {% if project.logo %}
+        <img src="{{ project.logo | relative_url }}" width="256" height="256" loading="lazy" decoding="async" alt="{{ project.name }}" class="project-logo">
+        {% else %}
+        <span class="project-icon" aria-hidden="true">{{ project.icon }}</span>
+        {% endif %}
         <div>
-          <h3 class="project-title">Scryno</h3>
-          <p class="project-subtitle">Free Android & iPhone Mirroring</p>
-        </div>
-      </div>
-      <div class="project-status">
-        <span class="dot" style="background: #818cf8;"></span>
-        Aktif Geliştirme • Homebrew Cask
-      </div>
-      <p class="project-description">
-        Android ve iPhone cihazlarınızı Mac üzerinden minimum gecikmeyle yansıtıp kontrol etmenizi sağlayan masaüstü uygulaması. Dahili ekran çizim araçları, kablosuz ADB bağlantısı ve yüksek kaliteli video kaydı özellikleri sunar.
-      </p>
-      <div class="project-tags">
-        <span class="project-tag" style="background: rgba(99, 102, 241, 0.15); color: #818cf8;">Electron</span>
-        <span class="project-tag" style="background: rgba(99, 102, 241, 0.15); color: #818cf8;">React</span>
-        <span class="project-tag" style="background: rgba(99, 102, 241, 0.15); color: #818cf8;">TypeScript</span>
-        <span class="project-tag" style="background: rgba(99, 102, 241, 0.15); color: #818cf8;">Swift</span>
-        <span class="project-tag" style="background: rgba(99, 102, 241, 0.15); color: #818cf8;">Homebrew</span>
-      </div>
-      <div class="project-links">
-        <a href="#scryno-section" class="project-link download" style="background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3" />
-          </svg>
-          İndir & Rehber
-        </a>
-      </div>
-    </div>
-
-    <!-- Red Pather -->
-    <div class="project-card" data-aos="fade-up">
-      <div class="project-header">
-        <img src="{{ '/assets/img/rplogo.webp' | relative_url }}" width="256" height="256" loading="lazy" decoding="async" alt="Red Pather" class="project-logo">
-        <div>
-          <h3 class="project-title">Red Pather</h3>
-          <p class="project-subtitle">QA Element Inspector & XPath Generator</p>
+          <h3 class="project-title">{{ project.name }}</h3>
+          <p class="project-subtitle">{{ project.subtitle }}</p>
         </div>
       </div>
       <div class="project-status">
         <span class="dot"></span>
-        Aktif Geliştirme
+        {{ project.status }}
       </div>
       <p class="project-description">
-        iOS ve Android uygulamaları için AI destekli element analizi ve XPath üretimi yapan masaüstü uygulaması. Appium
-        grid entegrasyonu, değişken yönetimi ve akıllı isimlendirme özellikleri.
+        {{ project.description }}
       </p>
       <div class="project-tags">
-        <span class="project-tag">Python</span>
-        <span class="project-tag">Flask</span>
-        <span class="project-tag">Appium</span>
-        <span class="project-tag">AI</span>
-        <span class="project-tag">Desktop App</span>
+        {% for tag in project.tags %}<span class="project-tag">{{ tag }}</span>
+        {% endfor %}
       </div>
+      {% if project.link %}
+      {%- assign is_external = false -%}
+      {%- if project.link.url contains '://' -%}{%- assign is_external = true -%}{%- endif -%}
       <div class="project-links">
-        <a href="#red-pather-section" class="project-link download">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3" />
-          </svg>
-          İndir
-        </a>
-      </div>
-    </div>
-
-    <!-- VeloxCase -->
-    <div class="project-card" data-aos="fade-up" data-aos-delay="100">
-      <div class="project-header">
-        <img src="{{ '/assets/img/veloxcase-icon.webp' | relative_url }}" width="256" height="256" loading="lazy" decoding="async" alt="VeloxCase" class="project-logo">
-        <div>
-          <h3 class="project-title">VeloxCase</h3>
-          <p class="project-subtitle">Jira ↔ Testmo Senkronizasyon Platformu</p>
-        </div>
-      </div>
-      <div class="project-status">
-        <span class="dot"></span>
-        Aktif Geliştirme
-      </div>
-      <p class="project-description">
-        Jira task'larını otomatik olarak Testmo test senaryolarına dönüştüren entegrasyon aracı. AI destekli senaryo
-        oluşturma (Gemini), görsel analiz, çift yönlü linkleme ve çoklu kullanıcı desteği.
-      </p>
-      <div class="project-tags">
-        <span class="project-tag">Python</span>
-        <span class="project-tag">Flask</span>
-        <span class="project-tag">React</span>
-        <span class="project-tag">Gemini AI</span>
-        <span class="project-tag">Jira</span>
-        <span class="project-tag">Testmo</span>
-      </div>
-      <div class="project-links">
-        <a href="https://veloxcase.selimerdinc.com" target="_blank" rel="noreferrer" class="project-link download">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <a href="{{ project.link.url }}" class="project-link download"{% if is_external %} target="_blank" rel="noopener noreferrer"{% endif %}>
+          {% if project.link.icon == 'external' %}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" />
           </svg>
-          Uygulamayı Aç
-        </a>
-      </div>
-    </div>
-
-    <!-- QAUIde -->
-    <div class="project-card" data-aos="fade-up" data-aos-delay="200">
-      <div class="project-header">
-        <span class="project-icon">🧪</span>
-        <div>
-          <h3 class="project-title">QAUIde</h3>
-          <p class="project-subtitle">İnteraktif UI Test Platformu</p>
-        </div>
-      </div>
-      <div class="project-status">
-        <span class="dot"></span>
-        Aktif Geliştirme
-      </div>
-      <p class="project-description">
-        Yeni başlayanlar için interaktif UI test deneyim platformu. Radio button, textbox ve diğer UI elementlerini
-        gerçek zamanlı test etme ve doğrulama imkanı sunar.
-      </p>
-      <div class="project-tags">
-        <span class="project-tag">Python</span>
-        <span class="project-tag">Flask</span>
-        <span class="project-tag">UI Testing</span>
-        <span class="project-tag">Interactive</span>
-      </div>
-      <div class="project-links">
-        <a href="https://qauide.selimerdinc.com" target="_blank" rel="noreferrer" class="project-link download">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" />
+          {% else %}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3" />
           </svg>
-          Uygulamayı Aç
+          {% endif %}
+          {{ project.link.label }}
         </a>
       </div>
+      {% endif %}
     </div>
-
-    <!-- Daha fazla proje buraya eklenecek -->
-
+    {% endfor %}
   </div>
 </div>

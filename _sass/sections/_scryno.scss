@@ -1,0 +1,166 @@
+/* scryno section (moved from _includes/section-scryno.html) */
+
+.sc-container {
+    padding: 40px;
+    text-align: center;
+    background: rgba($scryno-color, 0.03);
+    border-radius: 30px;
+    margin: 20px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.sc-container::before {
+    content: "";
+    position: absolute;
+    top: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 350px;
+    height: 200px;
+    background: radial-gradient(circle, rgba($scryno-color, 0.15) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.sc-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 15px;
+    letter-spacing: -1px;
+    color: #fff;
+}
+
+.sc-title span {
+    background: linear-gradient(135deg, $scryno-color 0%, #a855f7 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.sc-subtitle {
+    color: #a0a0a0;
+    margin-bottom: 35px;
+    max-width: 650px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+.sc-download-btn {
+    display: inline-flex;
+    align-items: center;
+    background: linear-gradient(135deg, $scryno-color 0%, #8b5cf6 100%);
+    color: #fff !important;
+    padding: 16px 36px;
+    border-radius: 50px;
+    font-weight: 700;
+    text-decoration: none !important;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 25px rgba($scryno-color, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    font-size: 0.85rem;
+}
+
+.sc-download-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba($scryno-color, 0.5);
+    filter: brightness(1.1);
+}
+
+.sc-version {
+    margin-top: 18px;
+    font-size: 0.85rem;
+    color: #777;
+}
+
+.sc-security-note {
+    margin-top: 35px;
+    background: rgba($scryno-color, 0.03);
+    border: 1px solid rgba($scryno-color, 0.15);
+    border-radius: 20px;
+    padding: 24px;
+    text-align: left;
+    max-width: 540px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.sc-security-header {
+    color: #818cf8;
+    font-weight: 700;
+    font-size: 0.75rem;
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+}
+
+.sc-terminal {
+    background: rgba(0, 0, 0, 0.35);
+    border-radius: 12px;
+    padding: 16px;
+    margin: 12px 0 20px 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.72rem;
+    color: #818cf8;
+    border: 1px solid rgba($scryno-color, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.sc-terminal::before {
+    content: "HOMEBREW";
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: rgba($scryno-color, 0.2);
+    padding: 3px 10px;
+    font-size: 0.55rem;
+    font-weight: 800;
+    border-bottom-left-radius: 8px;
+    color: #c7d2fe;
+}
+
+.sc-terminal code {
+    display: block;
+    margin-top: 6px;
+    color: #e0e7ff;
+    word-break: break-all;
+    user-select: all;
+}
+
+.sc-steps {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sc-steps li {
+    position: relative;
+    padding-left: 28px;
+    font-size: 0.8rem;
+    color: #a0a0a0;
+    margin-bottom: 8px;
+    line-height: 1.5;
+}
+
+.sc-steps li span {
+    position: absolute;
+    left: 0;
+    top: 2px;
+    background: $scryno-color;
+    color: #fff;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    font-weight: 800;
+}
+
+.sc-steps b {
+    color: #ddd;
+}

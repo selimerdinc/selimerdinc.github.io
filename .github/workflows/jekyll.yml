@@ -2,17 +2,33 @@ name: Jekyll site CI
 
 on:
   push:
-    branches: [ master ]
+    branches: [master]
   pull_request:
-    branches: [ master ]
+    branches: [master]
+
+permissions:
+  contents: read
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      # html-proofer reads files as US-ASCII without this and silently skips them
+      LANG: C.UTF-8
+      LC_ALL: C.UTF-8
+      JEKYLL_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
-    - uses: actions/checkout@v4
-    - name: Build the site in the jekyll/builder container
-      run: |
-        docker run \
-        -v ${{ github.workspace }}:/srv/jekyll -v ${{ github.workspace }}/_site:/srv/jekyll/_site \
-        jekyll/builder:latest /bin/bash -c "chmod 777 /srv/jekyll && bundle install && bundle exec jekyll build --future"
+      - uses: actions/checkout@v4
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+
+      - name: Build (same gems as GitHub Pages)
+        run: bundle exec jekyll build
+
+      - name: Check links and images
+        run: |
+          gem install html-proofer --no-document
+          htmlproofer ./_site --disable-external --no-enforce-https

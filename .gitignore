@@ -7,3 +7,6 @@ node_modules
 .prettierignore
 .jekyll-metadata
 .idea
+.bundle
+vendor
+__pycache__
