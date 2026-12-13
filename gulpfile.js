@@ -119,7 +119,7 @@ function watchScripts() {
 }
 
 function watchStyles() {
-  gulp.watch([ '_sass/*.scss' ], styles);
+  gulp.watch([ '_sass/**/*.scss' ], styles);
 }
 
 var compile = gulp.parallel(styles, stylesVendors, scripts, scriptsVendors);

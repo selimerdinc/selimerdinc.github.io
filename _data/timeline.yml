@@ -3,6 +3,7 @@
 # > date: Time span
 # > subtitle: The description under the title
 # > tags: List of tags you want to associate with the entry
+# > type: work, intern or education (sets the card colour and icon)
 # > timeline-side: The side on which you want to display the entry: left or right
 
 # Example of a timeline entry
@@ -19,6 +20,7 @@
 
 - title: BtcTurk
   title-url: Software QA Engineer
+  type: work
   date: Nisan 2023 - Şu An
   subtitle: Software QA Engineer
   tags:
@@ -30,6 +32,7 @@
 
 - title: KiwiLaunch
   title-url: Software QA Engineer
+  type: work
   date: Haziran 2022- Nisan 2023
   subtitle: Software QA Engineer
   tags:
@@ -41,6 +44,7 @@
 
 - title: BtcTurk
   title-url: Software Backend Developer
+  type: intern
   date: Mart 2022 - Mayıs 2022
   subtitle: Software Backend Developer (Stajyer)
   tags:
@@ -51,6 +55,7 @@
 
 - title: Divit Teknoloji
   title-url: Software AI Engineer
+  type: intern
   date: Ağustos 2021 - Eylül 2021
   subtitle: Software AI Engineer (Stajyer)
   tags:
@@ -61,6 +66,7 @@
 
 - title: Beykent Universitesi
   title-url: https://www.beykent.edu.tr/
+  type: education
   date: 2018 - 2022
   subtitle: Yazılım Mühendisliği
   timeline-side: left
