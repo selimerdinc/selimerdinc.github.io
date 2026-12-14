@@ -1,113 +1,48 @@
-<div id="landing">
-  <!-- QA-Themed Floating Background -->
-  <div class="qa-floating-bg" aria-hidden="true">
-    <span class="qa-float success" style="left: 5%; font-size: 1.5rem; animation-delay: 0s;">200</span>
-    <span class="qa-float error" style="left: 15%; font-size: 2rem; animation-delay: 2s;">404</span>
-    <span class="qa-float success" style="left: 25%; font-size: 1.2rem; animation-delay: 4s;">✓</span>
-    <span class="qa-float warning" style="left: 35%; font-size: 1.8rem; animation-delay: 1s;">500</span>
-    <span class="qa-float info" style="left: 45%; font-size: 1.3rem; animation-delay: 6s;">API</span>
-    <span class="qa-float success" style="left: 55%; font-size: 1.6rem; animation-delay: 3s;">PASS</span>
-    <span class="qa-float error" style="left: 65%; font-size: 1.4rem; animation-delay: 5s;">BUG</span>
-    <span class="qa-float info" style="left: 75%; font-size: 1.1rem; animation-delay: 7s;">TEST</span>
-    <span class="qa-float warning" style="left: 85%; font-size: 1.7rem; animation-delay: 8s;">201</span>
-    <span class="qa-float success" style="left: 95%; font-size: 1.3rem; animation-delay: 9s;">OK</span>
-    <span class="qa-float error" style="left: 10%; font-size: 1.5rem; animation-delay: 10s;">×</span>
-    <span class="qa-float info" style="left: 50%; font-size: 1.4rem; animation-delay: 11s;">QA</span>
-    <span class="qa-float success" style="left: 30%; font-size: 1.2rem; animation-delay: 12s;">BUG</span>
-    <span class="qa-float warning" style="left: 70%; font-size: 1.6rem; animation-delay: 13s;">E2E</span>
-    <span class="qa-float error" style="left: 90%; font-size: 1.3rem; animation-delay: 14s;">FAIL</span>
-  </div>
-
-  <div class="landing-title">
-    <h1>Merhaba, Ben
-      <span class="highlight-title">{{site.username}}</span>,
-    </h1>
-    <p class="landing-role">
-      <span class="sr-only">{{site.typing_text}}</span>
-      <span id="txt-rotate" aria-hidden="true" data-period="2000"
-        data-rotate='["{{site.typing_text}}", "Aşağıya kaydırarak devam edin."]'><span class="wrap">{{site.typing_text}}</span></span>
-    </p>
-    <div class="landing-icons">
-      {% if site.email != null %}
-      <a class="social-link email" aria-label="E-posta gönder" href="mailto:{{site.email}}">
-        <svg viewBox="0 0 200 200" class="circle">
-          <circle cx="100" cy="100" r="80" />
-        </svg>
-        <div class="social">
-          <svg class="social-svg" viewBox="0 0 48 48">
-            <use x="12" y="12" width="24" height="24" viewBox="0 0 48 48" href="{{ '/assets/img/icons.svg#envelope' | relative_url }}"></use>
-          </svg>
-        </div>
-        <span class="label">E-posta</span>
-      </a>
-      {% endif %}
-
-      {% if site.github_username != null %}
-      <a class="social-link" aria-label="GitHub profilim" target="_blank" rel="noreferrer"
-        href="https://github.com/{{site.github_username}}">
-        <svg viewBox="0 0 200 200" class="circle">
-          <circle cx="100" cy="100" r="80" />
-        </svg>
-        <div class="social">
-          <svg class="social-svg" viewBox="0 0 48 48">
-            <use x="12" y="12" width="24" height="24" viewBox="0 0 48 48" href="{{ '/assets/img/icons.svg#github' | relative_url }}"></use>
-          </svg>
-        </div>
-        <span class="label">GitHub</span>
-      </a>
-      {% endif %}
-
-      {% if site.instagram_username != null %}
-      <a class="social-link" aria-label="Instagram profilim" target="_blank" rel="noreferrer"
-        href="https://instagram.com/{{site.instagram_username}}">
-        <svg viewBox="0 0 200 200" class="circle">
-          <circle cx="100" cy="100" r="80" />
-        </svg>
-        <div class="social">
-          <svg class="social-svg" viewBox="0 0 48 48">
-            <use x="12" y="12" width="24" height="24" viewBox="0 0 48 48" href="{{ '/assets/img/icons.svg#instagram' | relative_url }}"></use>
-          </svg>
-        </div>
-        <span class="label">Instagram</span>
-      </a>
-      {% endif %}
-
-      {% if site.linkedin_username != null %}
-      <a class="social-link linkedin" aria-label="LinkedIn profilim" target="_blank" rel="noreferrer"
-        href="https://www.linkedin.com/in/{{site.linkedin_username}}">
-        <svg viewBox="0 0 200 200" class="circle">
-          <circle cx="100" cy="100" r="80" />
-        </svg>
-        <div class="social">
-          <svg class="social-svg" viewBox="0 0 48 48">
-            <use x="12" y="12" width="24" height="24" viewBox="0 0 48 48" href="{{ '/assets/img/icons.svg#linkedin-in' | relative_url }}"></use>
-          </svg>
-        </div>
-        <span class="label">LinkedIn</span>
-      </a>
-      {% endif %}
-
-      {% if site.medium_username %}
-      <a class="social-link medium" aria-label="Medium yazılarım" target="_blank" rel="noreferrer"
-        href="https://medium.com/@{{site.medium_username}}">
-        <svg viewBox="0 0 200 200" class="circle">
-          <circle cx="100" cy="100" r="80" />
-        </svg>
-        <div class="social">
-          <svg class="social-svg" viewBox="0 0 48 48">
-            <use x="12" y="12" width="24" height="24" viewBox="0 0 48 48" href="{{ '/assets/img/icons.svg#medium' | relative_url }}"></use>
-          </svg>
-        </div>
-        <span class="label">Medium</span>
-      </a>
-      {% endif %}
-
+{%- assign start_year = 2022 -%}
+{%- assign start_month = 6 -%}
+{%- assign current_year = 'now' | date: '%Y' | plus: 0 -%}
+{%- assign current_month = 'now' | date: '%m' | plus: 0 -%}
+{%- assign years = current_year | minus: start_year -%}
+{%- if current_month < start_month -%}{%- assign years = years | minus: 1 -%}{%- endif -%}
+{%- assign ph = '{yıl' | append: '}' -%}
+{%- assign tests = site.data.profile-tests -%}
+{%- assign n = tests | size -%}
+<header id="landing" class="landing">
+  <div class="wrap landing-grid">
+    <div class="landing-text">
+      <p class="landing-role">Test Otomasyon Mühendisi · <span class="landing-company">BtcTurk</span></p>
+      <h1 class="landing-name">{{ site.title }}</h1>
+      <p class="landing-lead">Web, API ve mobil uygulamalar için ölçeklenebilir test otomasyonu kuruyorum; boş zamanlarımda QA ekiplerinin işini kolaylaştıran araçlar geliştiriyorum.</p>
+      <div class="landing-actions">
+        <a class="btn btn-primary" href="#iletisim">İletişime geç</a>
+        <a class="btn btn-ghost" href="{{ site.cv_download_link | relative_url }}" target="_blank" rel="noopener">CV'yi indir</a>
+      </div>
+      <ul class="landing-social" aria-label="Sosyal bağlantılar">
+        {% if site.github_username %}<li><a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener noreferrer">GitHub</a></li>{% endif %}
+        {% if site.linkedin_username %}<li><a href="https://www.linkedin.com/in/{{ site.linkedin_username }}" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>{% endif %}
+        {% if site.medium_username %}<li><a href="https://medium.com/@{{ site.medium_username }}" target="_blank" rel="noopener noreferrer">Medium</a></li>{% endif %}
+        {% if site.instagram_username %}<li><a href="https://instagram.com/{{ site.instagram_username }}" target="_blank" rel="noopener noreferrer">Instagram</a></li>{% endif %}
+      </ul>
     </div>
-  </div>
 
-  <!-- Scroll Indicator -->
-  <a class="scroll-down" href="#main" aria-label="İçeriğe geç">
-    <span class="scroll-mouse" aria-hidden="true"></span>
-    <span class="scroll-text">Aşağı Kaydır</span>
-  </a>
-</div>
+    <p class="sr-only">Profil testi: {{ n }} testin {{ n }}'i geçti.
+      {% for t in tests %}{{ t.name | replace: ph, years }}.{% unless forloop.last %} {% endunless %}{% endfor %}</p>
+    <div class="terminal" aria-hidden="true">
+      <div class="t-bar"><span></span><span></span><span></span><em>profil.robot</em></div>
+      <div class="t-body">
+        <p class="t-cmd"><span class="t-prompt">$</span> robot profil.robot</p>
+        <p class="t-suite"><span class="t-long">Selim Erdinç :: Test Otomasyon Mühendisi</span><span class="t-short">Selim Erdinç :: QA</span></p>
+        <ol class="t-lines">
+          {% for t in tests %}<li class="t-line" style="--i: {{ forloop.index0 }}"><span class="t-name"><span class="t-long">{{ t.name | replace: ph, years }}</span><span class="t-short">{{ t.short | default: t.name | replace: ph, years }}</span></span><span class="t-status">| <span class="t-pass">PASS</span> |</span></li>
+          {% endfor %}
+        </ol>
+        <p class="t-summary" style="--i: {{ n }}">{{ n }} tests, {{ n }} passed, 0 failed</p>
+      </div>
+    </div>
+    <script>
+      if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+        document.currentScript.previousElementSibling.classList.add('is-running');
+      }
+    </script>
+  </div>
+</header>

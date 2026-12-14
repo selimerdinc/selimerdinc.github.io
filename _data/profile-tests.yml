@@ -1,0 +1,14 @@
+# Karşılama bölümündeki "profil test koşusu" terminalinin satırları.
+# > name: Masaüstünde görünen test adı. {yıl} yerine deneyim yılı yazılır (Haziran 2022'den).
+# > short: 600 px ve altında görünen kısa metin.
+
+- name: Deneyim en az {yıl} yıl
+  short: Deneyim en az {yıl} yıl
+- name: Python, Robot Framework, Playwright
+  short: Python, Robot, Playwright
+- name: Appium ile iOS ve Android otomasyonu
+  short: Appium ile iOS ve Android
+- name: "CI/CD: Azure DevOps, Jenkins, GitHub Actions"
+  short: "CI/CD: Azure, Jenkins, Actions"
+- name: "Açık kaynak: Scryno, Red Pather, VeloxCase"
+  short: "Açık kaynak: 3 proje"

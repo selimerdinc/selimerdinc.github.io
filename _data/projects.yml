@@ -8,6 +8,7 @@
 # > accent: Optional colour theme for the card (indigo). Default: red.
 # > description: Card text
 # > tags: Technologies
+# > release_key: Optional key in _data/releases.json; shows the latest version on the row
 # > link:
 #     url: "#section-id" for a section on this page, or a full https:// address
 #     label: Button text
@@ -18,6 +19,7 @@
   logo: /assets/img/scryno-icon.webp
   status: Aktif Geliştirme • Homebrew Cask
   accent: indigo
+  release_key: scryno
   description: >-
     Android ve iPhone cihazlarınızı Mac üzerinden minimum gecikmeyle yansıtıp kontrol etmenizi sağlayan
     masaüstü uygulaması. Dahili ekran çizim araçları, kablosuz ADB bağlantısı ve yüksek kaliteli video
@@ -31,6 +33,7 @@
 - name: Red Pather
   subtitle: QA Element Denetleyici & XPath Üretici
   logo: /assets/img/rplogo.webp
+  release_key: redpather
   status: Aktif Geliştirme
   description: >-
     iOS ve Android uygulamaları için AI destekli element analizi ve XPath üretimi yapan masaüstü

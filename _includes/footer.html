@@ -1,18 +1,9 @@
 <footer class="footer">
-  <p>
-    &copy; {{ site.time | date: "%Y" }}
-    <a class="highlight-link" href="{{ '/' | relative_url }}">Selim Erdinç</a>
-    tarafından özenle tasarlandı.
-  </p>
-  <div class="footer-social-links">
-  <a href="https://github.com/{{site.github_username}}" target="_blank" rel="noreferrer">GitHub</a>
-  <a href="https://linkedin.com/in/{{site.linkedin_username}}" target="_blank" rel="noreferrer">LinkedIn</a>
-  <a href="https://instagram.com/{{site.instagram_username}}" target="_blank" rel="noreferrer">Instagram</a>
-</div>
-
+  <div class="wrap footer-inner">
+    <p>&copy; {{ site.time | date: "%Y" }} Selim Erdinç</p>
+    <p class="footer-note"><a href="https://github.com/{{ site.github_username }}/selimerdinc.github.io" target="_blank" rel="noopener noreferrer">Kaynak kodu GitHub'da</a></p>
+  </div>
 </footer>
-
-
 
 <!-- Google Analytics (GA4) -->
 {% if site.google_analytics_id and site.google_analytics_id != "" %}

@@ -32,9 +32,6 @@ baseurl: ""
 # LANDING PAGE
 # username: This will displayed on the landing page as your name.
 username: Selim ERDİNÇ
-# typing_text: This will be typed before 'scroll down for more'.
-# > set this to your job title, e.g. Fullstack Developer
-typing_text: Test Otomasyon Mühendisiyim.
 # email: Your E-Mail address for the email button.
 email: selim@selimerdinc.com
 # For every social button you want to display, set your username or userid
@@ -86,12 +83,6 @@ show_projects_card: true
 # show_articles_card:
 # > setting this to true, will display the Medium Articles section
 show_articles_card: true
-# show_scryno_card:
-# > setting this to true, will display the Scryno Download & Guide section
-show_scryno_card: true
-# show_redpather_card:
-# > setting this to true, will display the Red Pather Download section
-show_redpather_card: true
 # projects_title: The title of the Projects section (cards come from _data/projects.yml)
 projects_title: Projeler
 

@@ -9,8 +9,8 @@
   justify-content: center;
   padding: 2rem;
   text-align: center;
-  background: radial-gradient(ellipse at 50% 35%, rgba($primary-color, 0.12) 0%, transparent 60%),
-    linear-gradient(180deg, #1a1b1d 0%, #2b2d2f 100%);
+  background: radial-gradient(ellipse at 50% 35%, rgba($accent, 0.12) 0%, transparent 60%),
+    $bg;
 }
 
 .not-found-code {
@@ -18,7 +18,7 @@
   font-size: clamp(6rem, 22vw, 11rem);
   font-weight: 800;
   line-height: 1;
-  background: linear-gradient(135deg, $primary-color 0%, #ff5c5c 100%);
+  background: linear-gradient(135deg, $accent 0%, #ff5c5c 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -47,13 +47,13 @@
 .not-found-button {
   padding: 0.8rem 1.6rem;
   border-radius: 999px;
-  background: linear-gradient(135deg, $primary-color 0%, #ff3d5a 100%);
+  background: linear-gradient(135deg, $accent 0%, #ff3d5a 100%);
   color: #fff;
   font-weight: 700;
 
   &:hover {
     color: #fff;
-    box-shadow: 0 8px 20px rgba($primary-color, 0.35);
+    box-shadow: 0 8px 20px rgba($accent, 0.35);
   }
 }
 

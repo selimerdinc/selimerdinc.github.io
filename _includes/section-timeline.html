@@ -1,35 +1,26 @@
-<div class="timeline-header">
-  <h2 class="title">{{site.timeline_title}}</h2>
-  <a class="cv-button" href="{{site.cv_download_link}}" target="_blank" rel="noreferrer">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-      stroke-linejoin="round">
-      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-      <polyline points="7 10 12 15 17 10"></polyline>
-      <line x1="12" y1="15" x2="12" y2="3"></line>
-    </svg>
-    CV İndir
-  </a>
-</div>
-
-<div class="timeline-premium">
-  {% for event in site.data.timeline %}
-  <div class="timeline-item" data-aos="fade-up">
-    <div class="timeline-dot"></div>
-    <div
-      class="timeline-card {{ event.type | default: 'work' }}">
-      <span class="timeline-date">{{ event.date }}</span>
-      <h3 class="timeline-company">
-        {% if event.type == 'education' %}<span
-          class="timeline-icon">🎓</span>{% else %}<span class="timeline-icon">💼</span>{% endif %}
-        {{ event.title }}
-      </h3>
-      <p class="timeline-role">{{ event.subtitle }}</p>
-      {% if event.tags %}
-      <div class="timeline-tags">
-        {% for tag in event.tags %}<span class="timeline-tag">{{ tag.tag }}</span>{% endfor %}
-      </div>
-      {% endif %}
-    </div>
+<section id="deneyim" class="section">
+  <div class="wrap">
+    <h2 class="section-title">{{ site.timeline_title }}</h2>
+    <ol class="exp-list">
+      {% for event in site.data.timeline %}
+      {%- case event.type -%}
+        {%- when 'intern' -%}{%- assign type_label = 'Staj' -%}
+        {%- when 'education' -%}{%- assign type_label = 'Eğitim' -%}
+        {%- else -%}{%- assign type_label = 'İş' -%}
+      {%- endcase -%}
+      <li class="exp-row exp-{{ event.type | default: 'work' }}">
+        <p class="exp-date">{{ event.date }}</p>
+        <div class="exp-body">
+          <h3 class="exp-title">{{ event.title }} <span class="exp-type">{{ type_label }}</span></h3>
+          <p class="exp-role">{{ event.subtitle }}</p>
+          {% if event.tags %}
+          <ul class="tags exp-tags">
+            {% for tag in event.tags %}<li>{{ tag.tag }}</li>{% endfor %}
+          </ul>
+          {% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
   </div>
-  {% endfor %}
-</div>
+</section>
