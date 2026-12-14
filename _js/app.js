@@ -123,7 +123,57 @@
     });
   }
 
+  /* Karşılama: terminal fareyle eğilir, ızgara imleci izler, düğmeler mıknatıs gibi çeker,
+     kaydırınca metin ve terminal farklı hızda kayar. Yalnız hareket serbestken. */
+  function initLanding() {
+    var landing = document.getElementById('landing');
+    var terminal = landing && landing.querySelector('.terminal');
+    if (!landing || !terminal) return;
+    var fine = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+
+    if (fine) {
+      landing.addEventListener('mousemove', function (e) {
+        var r = landing.getBoundingClientRect();
+        var x = e.clientX - r.left;
+        var y = e.clientY - r.top;
+        landing.style.setProperty('--sx', x.toFixed(0) + 'px');
+        landing.style.setProperty('--sy', y.toFixed(0) + 'px');
+        var nx = x / r.width - 0.5;
+        var ny = y / r.height - 0.5;
+        terminal.style.setProperty('--ry', (nx * 10).toFixed(2) + 'deg');
+        terminal.style.setProperty('--rx', (-ny * 8).toFixed(2) + 'deg');
+      });
+      landing.addEventListener('mouseleave', function () {
+        terminal.style.setProperty('--rx', '0deg');
+        terminal.style.setProperty('--ry', '0deg');
+        landing.style.setProperty('--sx', '-500px');
+      });
+
+      landing.querySelectorAll('.landing-actions .btn').forEach(function (btn) {
+        btn.addEventListener('mousemove', function (e) {
+          var r = btn.getBoundingClientRect();
+          var dx = e.clientX - (r.left + r.width / 2);
+          var dy = e.clientY - (r.top + r.height / 2);
+          btn.style.transform = 'translate(' + (dx * 0.22).toFixed(1) + 'px,' + (dy * 0.3).toFixed(1) + 'px)';
+        });
+        btn.addEventListener('mouseleave', function () { btn.style.transform = ''; });
+      });
+    }
+
+    var ticking = false;
+    function depth() {
+      ticking = false;
+      var y = Math.min(window.scrollY, landing.offsetHeight);
+      landing.style.setProperty('--scroll', y.toFixed(0));
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(depth); }
+    }, { passive: true });
+    depth();
+  }
+
   function init() {
+    if (!reduceMotion) initLanding();
     if (motion) initReveal();
     initScroll();
     initSpotlight();
