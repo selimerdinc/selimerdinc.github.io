@@ -65,3 +65,17 @@ test('404 sayfası', async () => {
   assert.deepEqual(errors.filter((e) => !/status of 404/.test(e)), []);
   await context.close();
 });
+
+test('favicon dosyaları', async () => {
+  const { page, context } = await openPage(browser, server.url);
+  const hrefs = await page.$$eval('link[rel="icon"], link[rel="apple-touch-icon"], link[rel="manifest"]', (els) => els.map((e) => e.getAttribute('href')));
+  hrefs.push('/favicon.ico');
+  for (const h of hrefs) {
+    const r = await page.request.get(server.url + h);
+    assert.equal(r.status(), 200, h);
+  }
+  const m = await (await page.request.get(server.url + '/assets/favicon/site.webmanifest')).json();
+  for (const i of m.icons) assert.equal((await page.request.get(server.url + i.src)).status(), 200, i.src);
+  assert.equal(await page.locator('meta[name="theme-color"]').getAttribute('content'), '#111214');
+  await context.close();
+});
