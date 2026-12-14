@@ -6,6 +6,7 @@
 
 .exp-row {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.4rem;
   border-bottom: 1px solid $line;
   padding: 1.5rem 0;

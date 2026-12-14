@@ -16,6 +16,7 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 
   '.woff2': 'font/woff2', '.json': 'application/json', '.pdf': 'application/pdf' };
 
 const built = new Map();
+let variants = 0;
 
 // Siteyi Jekyll ile derler, çıktı klasörünü döndürür. Aynı süreçte bir kez derler;
 // SKIP_BUILD=1 ise mevcut çıktıyı kullanır. opts.articles verilirse kaynak geçici bir
@@ -23,7 +24,7 @@ const built = new Map();
 export function buildSite(opts = {}) {
   const key = JSON.stringify(opts);
   if (built.has(key)) return built.get(key);
-  const variant = opts.articles ? 'home-site-articles' : 'home-site';
+  const variant = opts.articles ? `home-site-articles-${++variants}` : 'home-site';
   const out = path.join(os.tmpdir(), variant);
   let src = ROOT;
   if (!(process.env.SKIP_BUILD === '1' && fs.existsSync(path.join(out, 'index.html')))) {

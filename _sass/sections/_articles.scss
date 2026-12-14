@@ -6,6 +6,7 @@
 
 .article-row {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.35rem;
   border-bottom: 1px solid $line;
   padding: 1.5rem 0;
@@ -23,6 +24,7 @@
 }
 
 .article-title {
+  overflow-wrap: anywhere;
   font-size: 1.1rem;
   font-weight: 700;
   line-height: 1.4;

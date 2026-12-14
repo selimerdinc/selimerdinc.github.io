@@ -13,7 +13,7 @@
         <time class="article-date" datetime="{{ article.date }}">{{ article.date_tr }}</time>
         <div class="article-body">
           <h3 class="article-title"><a href="{{ article.link | escape }}" target="_blank" rel="noopener noreferrer">{{ article.title | escape }}</a></h3>
-          {% if article.description %}<p class="article-desc">{{ article.description | escape }}…</p>{% endif %}
+          {% if article.description %}<p class="article-desc">{{ article.description | escape }}</p>{% endif %}
           {% if article.tags.size > 0 %}
           <ul class="tags article-tags">
             {% for tag in article.tags %}<li>{{ tag | escape }}</li>{% endfor %}
