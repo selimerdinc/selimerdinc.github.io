@@ -172,7 +172,105 @@
     depth();
   }
 
+  /* Karşılama arka planı: QA terimleri yıldız gibi farklı derinliklerde akar ve parıldar;
+     fare yaklaşınca kırmızı parlar. Hareket azaltıldıysa durağan çizilir. Karşılama
+     görünmüyorsa ya da sekme arkadaysa çizim durur. */
+  var QA_TERMS = ['PASS', 'FAIL', '200 OK', '201', '404', '500', 'assert', 'expect()', 'XPath',
+    "//button[@id='login']", '@Test', 'E2E', 'Appium', 'Playwright', 'Robot', 'pytest', 'CI/CD',
+    'regression', 'smoke', 'flaky', 'locator', 'API', 'JSON', 'BUG', 'QA', 'Selenium', 'Given',
+    'When', 'Then', 'mock', 'retry', 'coverage', 'timeout', '✓', '✗', 'GET /api', 'POST', 'Jira',
+    'Testmo', 'Locust', 'XCUITest', 'UiAutomator2', 'snapshot', 'fixture', 'teardown', 'setUp'];
+
+  function initQaSky() {
+    var landing = document.getElementById('landing');
+    var host = landing && landing.querySelector('.landing-bg');
+    if (!host || !document.createElement('canvas').getContext) return;
+    var canvas = document.createElement('canvas');
+    canvas.className = 'qa-sky';
+    canvas.setAttribute('aria-hidden', 'true');
+    host.appendChild(canvas);
+    var ctx = canvas.getContext('2d');
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = 0, h = 0, stars = [], mouse = null, last = 0, running = false, visible = true;
+    var count = window.innerWidth < 600 ? 22 : 44;
+    canvas.dataset.terms = String(count);
+
+    function seed(i) {
+      var z = 0.25 + Math.random() * 0.75;
+      return {
+        t: QA_TERMS[i % QA_TERMS.length], x: Math.random() * w, y: Math.random() * h, z: z,
+        vx: -(4 + z * 10), vy: -(2 + z * 5), ph: Math.random() * Math.PI * 2, hot: 0
+      };
+    }
+    function size() {
+      w = landing.clientWidth; h = landing.clientHeight;
+      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+      canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (!stars.length) for (var i = 0; i < count; i++) stars.push(seed(i));
+    }
+    function draw(t, dt) {
+      ctx.clearRect(0, 0, w, h);
+      var hot = 0;
+      for (var i = 0; i < stars.length; i++) {
+        var s = stars[i];
+        s.x += s.vx * dt; s.y += s.vy * dt;
+        if (s.x < -160) s.x = w + 20;
+        if (s.y < -20) s.y = h + 20;
+        var twinkle = 0.65 + 0.35 * Math.sin(t / 900 + s.ph);
+        var near = 0;
+        if (mouse) {
+          var d = Math.hypot(s.x - mouse.x, s.y - mouse.y);
+          near = Math.max(0, 1 - d / 170);
+        }
+        s.hot += (near - s.hot) * Math.min(1, dt * 8);
+        if (s.hot > 0.15) hot++;
+        var a = (0.07 + s.z * 0.16) * twinkle + s.hot * 0.7;
+        ctx.font = (600) + ' ' + (9 + s.z * 6).toFixed(1) + 'px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+        var r = Math.round(236 + (255 - 236) * s.hot), g = Math.round(235 - 160 * s.hot), b = Math.round(232 - 140 * s.hot);
+        ctx.fillStyle = 'rgba(' + r + ',' + g + ',' + b + ',' + a.toFixed(3) + ')';
+        if (s.hot > 0.3) { ctx.shadowColor = 'rgba(255,7,58,' + (s.hot * 0.8).toFixed(2) + ')'; ctx.shadowBlur = 12 * s.hot; }
+        else ctx.shadowBlur = 0;
+        ctx.fillText(s.t, s.x, s.y);
+      }
+      ctx.shadowBlur = 0;
+      canvas.dataset.hot = String(hot);
+    }
+    function frame(t) {
+      if (!running) return;
+      var dt = last ? Math.min((t - last) / 1000, 0.05) : 0;
+      last = t;
+      draw(t, dt);
+      requestAnimationFrame(frame);
+    }
+    function setRunning(on) {
+      on = on && visible && !document.hidden;
+      if (on === running) return;
+      running = on; last = 0;
+      canvas.dataset.running = String(on);
+      if (on) requestAnimationFrame(frame);
+    }
+
+    size();
+    window.addEventListener('resize', function () { size(); if (reduceMotion) draw(0, 0); });
+    if (reduceMotion) { draw(0, 0); canvas.dataset.running = 'false'; return; }
+
+    landing.addEventListener('mousemove', function (e) {
+      var r = landing.getBoundingClientRect();
+      mouse = { x: e.clientX - r.left, y: e.clientY - r.top };
+    });
+    landing.addEventListener('mouseleave', function () { mouse = null; });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        visible = es[0].isIntersecting; setRunning(true);
+      }).observe(landing);
+    }
+    document.addEventListener('visibilitychange', function () { setRunning(true); });
+    setRunning(true);
+  }
+
   function init() {
+    initQaSky();
     if (!reduceMotion) initLanding();
     if (motion) initReveal();
     initScroll();
