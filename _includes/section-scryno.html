@@ -15,15 +15,14 @@
         </div>
 
         <div style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
-            <a href="https://github.com/selimerdinc/scryno/releases" target="_blank" rel="noopener noreferrer" class="sc-download-btn"
-                aria-label="macOS için Scryno sürümlerini gör ve indir">
+            <a href="https://scryno.selimerdinc.com" class="sc-download-btn">
                 <svg style="margin-right: 10px;" width="18" height="18" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                    <polyline points="7 10 12 15 17 10"></polyline>
-                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                    stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <line x1="10" y1="14" x2="21" y2="3"></line>
                 </svg>
-                İNDİR / SÜRÜMLER
+                ÜRÜN SAYFASI
             </a>
 
             <a href="https://github.com/selimerdinc/scryno" target="_blank" rel="noopener noreferrer" class="sc-download-btn"
@@ -35,45 +34,7 @@
                 GITHUB'DA GÖR
             </a>
         </div>
-        {% include release-info.html key="scryno" class="sc-version" suffix="Apple Silicon (M1/M2/M3/M4) & Intel • Tamamen Ücretsiz" %}
-
-        <!-- Homebrew & Installation Guide -->
-        <div class="sc-security-note">
-            <div class="sc-security-header">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
-                    stroke-linejoin="round" style="width: 14px; height: 14px; margin-right: 6px;">
-                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-                </svg>
-                HOMEBREW İLE KURULUM & REHBER
-            </div>
-            <p style="font-size: 0.8rem; color: #888; margin-bottom: 12px;">Scryno'yu macOS'ta terminal üzerinden tek komutla kurabilir ve güncelleyebilirsiniz:</p>
-
-            <p style="font-size: 0.65rem; color: #818cf8; font-weight: 700; margin-bottom: 8px; letter-spacing: 0.5px;">
-                YÖNTEM 1: HOMEBREW (ÖNERİLEN)</p>
-            <div class="sc-terminal">
-                <code>brew tap selimerdinc/scryno https://github.com/selimerdinc/scryno</code>
-                <code>brew install --cask scryno</code>
-                <div style="margin-top: 10px; font-size: 0.65rem; color: #9ca3af; font-family: sans-serif;">
-                    * Güncellemek için: <code style="display: inline; color: #818cf8;">brew upgrade --cask scryno</code>
-                </div>
-            </div>
-
-            <p style="font-size: 0.65rem; color: #818cf8; font-weight: 700; margin-bottom: 8px; letter-spacing: 0.5px;">
-                YÖNTEM 2: MANUEL DMG KURULUMU</p>
-            <ul class="sc-steps">
-                <li><span>1</span> GitHub Releases sayfasından <b>Scryno DMG</b> dosyasını indirin.</li>
-                <li><span>2</span> Scryno'yu <b>Uygulamalar (Applications)</b> klasörüne sürükleyin.</li>
-                <li><span>3</span> İlk açılışta sağ tıklayıp <b>Aç (Open)</b> seçeneğini seçin.</li>
-                <li><span>4</span> Ekran kaydı ve kamera/mikrofon izinlerini onaylayın.</li>
-            </ul>
-
-            <p style="font-size: 0.65rem; color: #818cf8; font-weight: 700; margin: 18px 0 8px 0; letter-spacing: 0.5px;">
-                YÖNTEM 3: GÜVENLİK İZNİ (HIZLI TERMİNAL ÇÖZÜMÜ)</p>
-            <div class="sc-terminal" style="margin-bottom: 0;">
-                macOS sertifika uyarısını hızlıca geçmek için:
-                <code>xattr -cr /Applications/Scryno.app</code>
-            </div>
-        </div>
+        {% include release-info.html key="scryno" class="sc-version" suffix="Apple Silicon • Tamamen Ücretsiz" %}
+        <p class="sc-more">Kurulum rehberi, özellikler ve sık sorulanlar <a href="https://scryno.selimerdinc.com">scryno.selimerdinc.com</a> adresinde.</p>
     </div>
 </section>
