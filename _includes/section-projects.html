@@ -1,59 +1,31 @@
 <section id="projeler" class="section">
-<div class="wrap">
-<div class="projects-premium">
-  <div class="projects-header">
-    <h2 class="title"><span>{{site.projects_title}}</span></h2>
-    <p class="projects-intro">Açık kaynak projelerim ve araçlarım</p>
-  </div>
-
-  <div class="projects-grid">
-    {% for project in site.data.projects %}
-    {%- assign delay = forloop.index0 | minus: 1 | times: 100 -%}
-    <div class="project-card{% if project.accent %} accent-{{ project.accent }}{% endif %}"{% if delay > 0 %}{% endif %}>
-      <div class="project-header">
+  <div class="wrap">
+    <h2 class="section-title">{{ site.projects_title }}</h2>
+    <p class="section-lead">Test ekiplerinin günlük işini hızlandırmak için geliştirdiğim ürünler.</p>
+    <ul class="project-list">
+      {% for project in site.data.projects %}
+      {%- assign rel = nil -%}
+      {%- if project.release_key -%}{%- assign rel = site.data.releases[project.release_key] -%}{%- endif -%}
+      <li class="project-row">
         {% if project.logo %}
-        <img src="{{ project.logo | relative_url }}" width="256" height="256" loading="lazy" decoding="async" alt="{{ project.name }}" class="project-logo">
+        <img class="project-logo" src="{{ project.logo | relative_url }}" width="56" height="56" loading="lazy" decoding="async" alt="">
         {% else %}
-        <span class="project-icon" aria-hidden="true">{{ project.icon }}</span>
+        <span class="project-logo project-mono" aria-hidden="true">{{ project.name | slice: 0 }}</span>
         {% endif %}
-        <div>
-          <h3 class="project-title">{{ project.name }}</h3>
+        <div class="project-body">
+          <h3 class="project-name">
+            {% if project.link %}<a href="{{ project.link.url }}"{% if project.link.url contains '://' %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ project.name }}</a>{% else %}{{ project.name }}{% endif %}
+          </h3>
           <p class="project-subtitle">{{ project.subtitle }}</p>
+          <p class="project-desc">{{ project.description }}</p>
+          <p class="project-meta">
+            {%- if rel and rel.version -%}<span class="project-version">Sürüm {{ rel.version | escape }}</span>{%- endif -%}
+            <span class="project-tags">{{ project.tags | join: ' · ' }}</span>
+          </p>
         </div>
-      </div>
-      <div class="project-status">
-        <span class="dot"></span>
-        {{ project.status }}
-      </div>
-      <p class="project-description">
-        {{ project.description }}
-      </p>
-      <div class="project-tags">
-        {% for tag in project.tags %}<span class="project-tag">{{ tag }}</span>
-        {% endfor %}
-      </div>
-      {% if project.link %}
-      {%- assign is_external = false -%}
-      {%- if project.link.url contains '://' -%}{%- assign is_external = true -%}{%- endif -%}
-      <div class="project-links">
-        <a href="{{ project.link.url }}" class="project-link download"{% if is_external %} target="_blank" rel="noopener noreferrer"{% endif %}>
-          {% if project.link.icon == 'external' %}
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" />
-          </svg>
-          {% else %}
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3" />
-          </svg>
-          {% endif %}
-          {{ project.link.label }}
-        </a>
-      </div>
-      {% endif %}
-    </div>
-    {% endfor %}
+        {% if project.link %}<span class="project-cta" aria-hidden="true">{{ project.link.label }}</span>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
   </div>
-</div>
-
-</div>
 </section>

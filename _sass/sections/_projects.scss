@@ -1,189 +1,115 @@
-/* projects section (moved from _includes/section-projects.html) */
+/* Projeler */
 
-.projects-premium {
-  max-width: 1100px;
-  margin: 0 auto;
+.project-list {
+  border-top: 1px solid $line;
+
+  @media (min-width: $sm) {
+    margin: 0 -0.75rem;
+  }
 }
 
-.projects-header {
-  text-align: center;
-  margin-bottom: 40px;
-}
-
-.projects-grid {
+.project-row {
+  position: relative;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 25px;
-}
+  grid-template-columns: 3rem minmax(0, 1fr);
+  gap: 1.1rem;
+  border-bottom: 1px solid $line;
+  padding: 1.75rem 0;
+  transition: background 0.15s;
 
-.project-card {
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%);
-  border-radius: 20px;
-  padding: 28px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  transition: all 0.3s ease;
-  display: flex;
-  flex-direction: column;
-  min-height: 300px;
-}
+  @media (min-width: $sm) {
+    grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+    gap: 1.5rem;
+    padding: 2rem 0.75rem;
+  }
 
-.project-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-  border-color: rgba($primary-color, 0.3);
-}
+  &:hover {
+    background: rgba(255, 255, 255, 0.025);
 
-.project-header {
-  display: flex;
-  align-items: flex-start;
-  gap: 15px;
-  margin-bottom: 18px;
-}
+    .project-name a {
+      color: $accent-soft;
+    }
 
-.project-icon {
-  font-size: 2.5rem;
-  line-height: 1;
+    .project-cta {
+      color: $text;
+    }
+  }
 }
 
 .project-logo {
-  width: 48px;
-  height: 48px;
+  width: 3rem;
+  height: 3rem;
   border-radius: 12px;
-  object-fit: contain;
-  background: rgba(255, 255, 255, 0.05);
-  padding: 6px;
+  object-fit: cover;
+
+  @media (min-width: $sm) {
+    width: 3.5rem;
+    height: 3.5rem;
+  }
 }
 
-.project-title {
+.project-mono {
+  display: grid;
+  place-items: center;
+  background: $bg-raised;
+  border: 1px solid $line;
+  color: $muted;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.project-name {
   font-size: 1.25rem;
   font-weight: 700;
-  color: #fff;
-  line-height: 1.4;
-  flex: 1;
+
+  a {
+    text-decoration: none;
+
+    // Satırın tamamı tıklanabilir
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+  }
 }
 
 .project-subtitle {
-  font-size: 0.85rem;
-  color: rgba(255, 255, 255, 0.65);
-  margin-top: 4px;
+  color: $muted;
+  font-size: 0.95rem;
+  margin-top: 0.15rem;
 }
 
-.project-description {
+.project-desc {
+  color: #c4c3be;
+  margin-top: 0.75rem;
+  max-width: 44rem;
+}
+
+.project-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  color: $faint;
+  font-size: 0.85rem;
+  margin-top: 0.9rem;
+}
+
+.project-version {
+  color: $pass;
+  font-family: $mono;
+  font-size: 0.8rem;
+}
+
+.project-cta {
+  display: none;
+  color: $muted;
   font-size: 0.9rem;
-  color: rgba(255, 255, 255, 0.7);
-  line-height: 1.7;
-  margin-bottom: 20px;
-  flex: 1;
-}
-
-.project-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 20px;
-}
-
-.project-tag {
-  background: rgba($primary-color, 0.12);
-  color: $primary-color;
-  padding: 6px 12px;
-  border-radius: 20px;
-  font-size: 0.75rem;
   font-weight: 600;
-}
+  white-space: nowrap;
+  transition: color 0.15s;
 
-.project-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: auto;
-  padding-top: 15px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.project-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 18px;
-  border-radius: 10px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: all 0.3s ease;
-}
-
-.project-link.github {
-  background: rgba(255, 255, 255, 0.08);
-  color: #fff;
-}
-
-.project-link.github:hover {
-  background: #fff;
-  color: #000;
-}
-
-.project-link.download {
-  background: linear-gradient(135deg, $primary-color 0%, #ff3d5a 100%);
-  color: #fff;
-}
-
-.project-link.download:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 5px 15px rgba($primary-color, 0.4);
-}
-
-.project-link svg {
-  width: 16px;
-  height: 16px;
-}
-
-.project-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.75rem;
-  color: #22c55e;
-  margin-bottom: 15px;
-}
-
-.project-status .dot {
-  width: 8px;
-  height: 8px;
-  background: #22c55e;
-  border-radius: 50%;
-  animation: pulse 2s infinite;
-}
-
-@keyframes pulse {
-
-  0%,
-  100% {
-    opacity: 1;
-  }
-
-  50% {
-    opacity: 0.5;
-  }
-}
-
-.projects-intro {
-  color: rgba(255, 255, 255, 0.6);
-  margin-top: 10px;
-}
-
-/* Indigo card theme (Scryno) */
-.project-card.accent-indigo {
-  .dot {
-    background: #818cf8;
-  }
-
-  .project-tag {
-    background: rgba($scryno-color, 0.15);
-    color: #818cf8;
-  }
-
-  .project-link.download {
-    background: linear-gradient(135deg, $scryno-color 0%, #8b5cf6 100%);
+  @media (min-width: $sm) {
+    display: block;
   }
 }
