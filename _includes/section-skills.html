@@ -1,88 +1,28 @@
+{%- assign tool_groups = "devops:DevOps ve CI/CD|api-tools:API ve hata ayıklama|project-management:Proje yönetimi|scripting:CLI ve betik" | split: "|" -%}
 <section id="teknolojiler" class="section">
-<div class="wrap">
-<h2 class="title">{{site.skills_title}}</h2>
-
-{% assign start_year = 2022 %}
-{% assign start_month = 6 %}
-{% assign current_year = 'now' | date: '%Y' | plus: 0 %}
-{% assign current_month = 'now' | date: '%m' | plus: 0 %}
-{% assign years_diff = current_year | minus: start_year %}
-{% if current_month < start_month %} {% assign years_diff=years_diff | minus: 1 %} {% endif %}
-  <div class="skills-container">
-    <div class="skills-summary">
-      <div class="summary-stat">
-        <div class="summary-number">{{ site.data.skills-languages | size }}</div>
-        <div class="summary-label">Programlama Dili</div>
-      </div>
-      <div class="summary-stat">
-        <div class="summary-number">{{ site.data.skills-frameworks | size }}</div>
-        <div class="summary-label">Framework</div>
-      </div>
-      <div class="summary-stat">
-        <div class="summary-number">{{ site.data.skills-tools | size }}</div>
-        <div class="summary-label">Araç & Teknoloji</div>
-      </div>
-      <div class="summary-stat">
-        <div class="summary-number">{{ years_diff }}+</div>
-        <div class="summary-label">Yıl Deneyim</div>
-      </div>
-    </div>
-
-    <div class="skills-grid">
+  <div class="wrap">
+    <h2 class="section-title">{{ site.skills_title }}</h2>
+    <div class="skill-grid">
       {% for language in site.data.skills-languages %}
-      <div class="language-card {{ language.name | downcase }}">
-        <div class="language-header">
-          <span class="language-icon">{{ language.icon }}</span>
-          <h3 class="language-name">{{ language.name }}</h3>
-          <span class="language-badge">{{ language.children | size }} framework</span>
-        </div>
-        <div class="tree-items">
-          {% for child in language.children %}
-          <div class="tree-item">
-            <span class="tree-item-name">{{ child }}</span>
-          </div>
-          {% endfor %}
-        </div>
+      <div class="skill-group">
+        <h3>{{ language.name }}</h3>
+        <ul class="tags">
+          {% for child in language.children %}<li>{{ child }}</li>{% endfor %}
+        </ul>
       </div>
       {% endfor %}
-    </div>
-
-    <div class="tools-section">
-      <div class="tools-header">
-        <span class="tools-icon">⚡</span>
-        <h3 class="tools-title">DevOps, CI/CD & Araçlar</h3>
+      {% for g in tool_groups %}
+      {%- assign parts = g | split: ":" -%}
+      {%- assign tools = site.data.skills-tools | where: "category", parts[0] -%}
+      {% if tools.size > 0 %}
+      <div class="skill-group">
+        <h3>{{ parts[1] }}</h3>
+        <ul class="tags">
+          {% for tool in tools %}<li>{{ tool.name }}</li>{% endfor %}
+        </ul>
       </div>
-      <div class="tools-grid">
-        <div class="tool-category">
-          <div class="tool-category-header">🚀 DevOps & CI/CD</div>
-          <div class="tool-items">
-            {% for tool in site.data.skills-tools %}{% if tool.category == "devops" %}<span class="tool-tag">{{
-              tool.name }}</span>{% endif %}{% endfor %}
-          </div>
-        </div>
-        <div class="tool-category">
-          <div class="tool-category-header">🔧 API & Debug</div>
-          <div class="tool-items">
-            {% for tool in site.data.skills-tools %}{% if tool.category == "api-tools" %}<span class="tool-tag">{{
-              tool.name }}</span>{% endif %}{% endfor %}
-          </div>
-        </div>
-        <div class="tool-category">
-          <div class="tool-category-header">📋 Proje Yönetimi</div>
-          <div class="tool-items">
-            {% for tool in site.data.skills-tools %}{% if tool.category == "project-management" %}<span
-              class="tool-tag">{{ tool.name }}</span>{% endif %}{% endfor %}
-          </div>
-        </div>
-        <div class="tool-category">
-          <div class="tool-category-header">💻 CLI & Scripting</div>
-          <div class="tool-items">
-            {% for tool in site.data.skills-tools %}{% if tool.category == "scripting" %}<span class="tool-tag">{{
-              tool.name }}</span>{% endif %}{% endfor %}
-          </div>
-        </div>
-      </div>
+      {% endif %}
+      {% endfor %}
     </div>
   </div>
-</div>
 </section>
