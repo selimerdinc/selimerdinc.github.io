@@ -50,15 +50,6 @@ function scripts() {
     .pipe(gulp.dest('assets/js'));
 }
 
-function scriptsVendors() {
-  return gulp
-    .src([ '_js/vendors/*.js' ])
-    .pipe(concat('vendors.min.js'))
-    .pipe(uglify())
-    .pipe(gulp.dest('_site/assets/js'))
-    .pipe(gulp.dest('assets/js'));
-}
-
 /**
  * Server functionality handled by BrowserSync
  */
@@ -122,7 +113,7 @@ function watchStyles() {
   gulp.watch([ '_sass/**/*.scss' ], styles);
 }
 
-var compile = gulp.parallel(styles, stylesVendors, scripts, scriptsVendors);
+var compile = gulp.parallel(styles, stylesVendors, scripts);
 var serve = gulp.series(compile, jekyll, browserSyncServe);
 var watch = gulp.parallel(watchData, watchMarkup, watchScripts, watchStyles);
 

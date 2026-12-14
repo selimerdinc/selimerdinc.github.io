@@ -35,7 +35,9 @@ export function buildSite(opts = {}) {
       fs.writeFileSync(path.join(src, '_data/articles.json'), JSON.stringify(opts.articles));
     }
     execFileSync('bundle', ['exec', 'jekyll', 'build', '-q', '-s', src, '-d', out],
-      { cwd: ROOT, stdio: ['ignore', 'ignore', 'inherit'], env: { ...process.env, JEKYLL_ENV: 'production' } });
+      // Jekyll katmanları çalışma klasörüne göre çözüyor: kopyadan derlerken cwd kopya olmalı.
+      { cwd: src, stdio: ['ignore', 'ignore', 'inherit'],
+        env: { ...process.env, JEKYLL_ENV: 'production', BUNDLE_GEMFILE: path.join(ROOT, 'Gemfile') } });
   }
   const p = Promise.resolve(out);
   built.set(key, p);
@@ -56,7 +58,7 @@ export function startServer(dir) {
     res.end(fs.readFileSync(path.join(dir, '404.html')));
   });
   return new Promise((resolve) => server.listen(0, '127.0.0.1', () =>
-    resolve({ url: `http://127.0.0.1:${server.address().port}`, close: () => server.close() })));
+    resolve({ url: `http://127.0.0.1:${server.address().port}`, close: () => { server.closeAllConnections(); server.close(); } })));
 }
 
 // Sayfayı açar; konsol/sayfa hatalarını ve yerel olmayan istekleri toplar.

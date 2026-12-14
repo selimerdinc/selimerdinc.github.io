@@ -32,9 +32,6 @@ baseurl: ""
 # LANDING PAGE
 # username: This will displayed on the landing page as your name.
 username: Selim ERDİNÇ
-# typing_text: This will be typed before 'scroll down for more'.
-# > set this to your job title, e.g. Fullstack Developer
-typing_text: Test Otomasyon Mühendisiyim.
 # email: Your E-Mail address for the email button.
 email: selim@selimerdinc.com
 # For every social button you want to display, set your username or userid

@@ -1,165 +1,51 @@
-/* contact section (moved from _includes/section-contact.html) */
+/* İletişim */
 
-.contact-premium {
-  max-width: 800px;
-  margin: 0 auto;
-  text-align: center;
+.contact-text {
+  color: $muted;
+  font-size: 1.1rem;
+  max-width: 36rem;
 }
 
-.contact-header {
-  margin-bottom: 50px;
+.contact-email {
+  display: inline-block;
+  font-size: clamp(1.4rem, 0.9rem + 3vw, 2.75rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-top: 1.5rem;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+  overflow-wrap: anywhere;
 }
 
-.contact-header .title {
-  margin-bottom: 15px;
-}
-
-.contact-subtitle {
-  font-size: 1.05rem;
-  color: rgba(255, 255, 255, 0.7);
-  line-height: 1.8;
-  max-width: 600px;
-  margin: 0 auto;
-}
-
-.contact-cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 25px;
-  margin-bottom: 50px;
-}
-
-.contact-card {
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%);
-  border-radius: 20px;
-  padding: 30px 25px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  transition: all 0.3s ease;
-  text-decoration: none;
-  display: block;
-}
-
-.contact-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-}
-
-.contact-card.email:hover {
-  border-color: #ea4335;
-}
-
-.contact-card.github:hover {
-  border-color: #fff;
-}
-
-.contact-card.linkedin:hover {
-  border-color: #0077b5;
-}
-
-.contact-card.medium:hover {
-  border-color: #00ab6c;
-}
-
-.contact-icon {
-  width: 50px;
-  height: 50px;
-  border-radius: 15px;
+.contact-links {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto 15px;
-  transition: all 0.3s ease;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-top: 2rem;
+
+  a {
+    color: $muted;
+    font-weight: 600;
+
+    &:hover {
+      color: $text;
+    }
+  }
 }
 
-.contact-card.email .contact-icon {
-  background: rgba(234, 67, 53, 0.15);
-}
+/* Alt bilgi */
 
-.contact-card.github .contact-icon {
-  background: rgba(255, 255, 255, 0.1);
-}
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
 
-.contact-card.linkedin .contact-icon {
-  background: rgba(0, 119, 181, 0.15);
-}
+  a {
+    color: $faint;
 
-.contact-card.medium .contact-icon {
-  background: rgba(0, 171, 108, 0.15);
-}
-
-.contact-icon svg {
-  width: 24px;
-  height: 24px;
-}
-
-.contact-card.email .contact-icon svg {
-  fill: #ea4335;
-}
-
-.contact-card.github .contact-icon svg {
-  fill: #fff;
-}
-
-.contact-card.linkedin .contact-icon svg {
-  fill: #0077b5;
-}
-
-.contact-card.medium .contact-icon svg {
-  fill: #00ab6c;
-}
-
-.contact-label {
-  font-size: 1rem;
-  font-weight: 600;
-  color: #fff;
-  margin-bottom: 5px;
-}
-
-.contact-value {
-  font-size: 0.85rem;
-  color: rgba(255, 255, 255, 0.6);
-}
-
-.contact-cta {
-  background: linear-gradient(145deg, rgba($primary-color, 0.15) 0%, rgba($primary-color, 0.05) 100%);
-  border-radius: 24px;
-  padding: 40px;
-  border: 1px solid rgba($primary-color, 0.2);
-}
-
-.cta-title {
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: #fff;
-  margin-bottom: 12px;
-}
-
-.cta-text {
-  font-size: 1rem;
-  color: rgba(255, 255, 255, 0.7);
-  margin-bottom: 25px;
-}
-
-.cta-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 16px 32px;
-  background: linear-gradient(135deg, $primary-color 0%, #ff3d5a 100%);
-  border-radius: 30px;
-  color: #fff;
-  text-decoration: none;
-  font-weight: 700;
-  font-size: 1rem;
-  transition: all 0.3s ease;
-}
-
-.cta-button:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 15px 35px rgba($primary-color, 0.4);
-}
-
-.cta-button svg {
-  width: 20px;
-  height: 20px;
+    &:hover {
+      color: $text;
+    }
+  }
 }

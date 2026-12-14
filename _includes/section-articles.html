@@ -1,46 +1,29 @@
+{%- comment -%}
+  Yazılar _data/articles.json'dan gelir; "Update site data" iş akışı
+  (.github/workflows/site-data.yml) her gün yeniler. Son 4 yazı gösterilir.
+{%- endcomment -%}
 <section id="makaleler" class="section">
-<div class="wrap">
-<div class="articles-premium">
-  <div class="articles-header">
-    <h2 class="title"><span>Makaleler</span></h2>
-    <p class="articles-intro">Medium'daki son teknik yazılarım</p>
+  <div class="wrap">
+    <h2 class="section-title">Makaleler</h2>
+    <p class="section-lead">Test otomasyonu ve geliştirdiğim araçlar üzerine Medium'da yazıyorum.</p>
+    {% if site.data.articles.size > 0 %}
+    <ul class="article-list">
+      {% for article in site.data.articles limit: 4 %}
+      <li class="article-row">
+        <time class="article-date" datetime="{{ article.date }}">{{ article.date_tr }}</time>
+        <div class="article-body">
+          <h3 class="article-title"><a href="{{ article.link | escape }}" target="_blank" rel="noopener noreferrer">{{ article.title | escape }}</a></h3>
+          {% if article.description %}<p class="article-desc">{{ article.description | escape }}…</p>{% endif %}
+          {% if article.tags.size > 0 %}
+          <ul class="tags article-tags">
+            {% for tag in article.tags %}<li>{{ tag | escape }}</li>{% endfor %}
+          </ul>
+          {% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+    <p class="article-more"><a href="https://medium.com/@{{ site.medium_username }}" target="_blank" rel="noopener noreferrer">Tüm yazılar Medium'da</a></p>
   </div>
-
-  {%- comment -%}
-    Articles come from _data/articles.json, refreshed daily by the
-    "Update site data" workflow (.github/workflows/site-data.yml).
-  {%- endcomment %}
-  <div class="projects-grid" id="medium-articles">
-    {% for article in site.data.articles %}
-    {%- assign delay = forloop.index0 | times: 50 -%}
-    <div class="project-card">
-      <div class="project-header">
-        <span class="project-icon" aria-hidden="true">📝</span>
-        <h3 class="project-title">{{ article.title | escape }}</h3>
-      </div>
-      <p class="project-date"><time datetime="{{ article.date }}">📅 {{ article.date_tr }}</time></p>
-      <p class="project-description">{{ article.description | escape }}</p>
-      {% if article.tags.size > 0 %}
-      <div class="project-tags">
-        {% for tag in article.tags %}<span class="project-tag">{{ tag | escape }}</span>{% endfor %}
-      </div>
-      {% endif %}
-      <div class="project-links">
-        <a href="{{ article.link | escape }}" target="_blank" rel="noopener noreferrer" class="project-link medium">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12z"/>
-          </svg>
-          Makaleyi Oku
-        </a>
-      </div>
-    </div>
-    {% endfor %}
-  </div>
-
-  <p class="articles-more">
-    <a href="https://medium.com/@{{ site.medium_username }}" target="_blank" rel="noopener noreferrer">Tüm yazılar Medium'da →</a>
-  </p>
-</div>
-
-</div>
 </section>
