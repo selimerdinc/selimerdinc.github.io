@@ -29,6 +29,9 @@ test('fare yaklaşınca terim kırmızı parlar', async () => {
   const { page, context } = await openPage(browser, server.url);
   await page.waitForLoadState('load');
   const hot = () => page.$eval('#landing .qa-sky', (c) => Number(c.dataset.hot || 0));
+  // Chromium (0,0)'da sentetik mousemove gönderebiliyor; fare dışarıdayken hiçbir terim yanmamalı.
+  await page.evaluate(() => document.getElementById('landing').dispatchEvent(new MouseEvent('mouseleave')));
+  await page.waitForTimeout(500);
   assert.equal(await hot(), 0);
   const box = await page.locator('#landing').boundingBox();
   let max = 0;
