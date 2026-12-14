@@ -32,7 +32,7 @@ test('makale yoksa', async (t) => {
   assert.equal(await page.locator('#makaleler .section-title').count(), 1);
   assert.equal(await page.locator('#makaleler .article-row').count(), 0);
   assert.equal(await page.locator('#makaleler a[href="https://medium.com/@selimerdinc"]').count(), 1);
-  assert.equal((await page.locator('#hakkimda .stat-value').nth(2).innerText()).trim(), '0+');
+  assert.equal((await page.locator('#hakkimda .stat-value').nth(2).innerText()).trim(), '0');
   assert.deepEqual(errors, []);
 });
 

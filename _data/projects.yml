@@ -1,24 +1,18 @@
 # Projects shown in the "Projeler" section, in display order.
 #
-# > name: Project name
+# > name: Project name (links to link.url)
 # > subtitle: One-line summary under the name
-# > logo: Image path (256px WebP recommended). Leave empty to use `icon`.
-# > icon: Emoji shown when there is no logo
-# > status: Status text next to the green dot
-# > accent: Optional colour theme for the card (indigo). Default: red.
-# > description: Card text
-# > tags: Technologies
+# > logo: Image path (256px WebP recommended). Leave empty to show the name's first letter.
+# > description: Row text
+# > tags: Technologies, shown as "A · B · C"
 # > release_key: Optional key in _data/releases.json; shows the latest version on the row
 # > link:
-#     url: "#section-id" for a section on this page, or a full https:// address
-#     label: Button text
-#     icon: download | external
+#     url: Full https:// address (or "#section-id" on this page)
+#     label: Text shown on the right of the row
 
 - name: Scryno
   subtitle: Ücretsiz Android & iPhone Yansıtma
   logo: /assets/img/scryno-icon.webp
-  status: Aktif Geliştirme • Homebrew Cask
-  accent: indigo
   release_key: scryno
   description: >-
     Android ve iPhone cihazlarınızı Mac üzerinden minimum gecikmeyle yansıtıp kontrol etmenizi sağlayan
@@ -28,13 +22,11 @@
   link:
     url: https://scryno.selimerdinc.com
     label: Ürün Sayfası
-    icon: external
-
+  
 - name: Red Pather
   subtitle: QA Element Denetleyici & XPath Üretici
   logo: /assets/img/rplogo.webp
   release_key: redpather
-  status: Aktif Geliştirme
   description: >-
     iOS ve Android uygulamaları için AI destekli element analizi ve XPath üretimi yapan masaüstü
     uygulaması. Appium grid entegrasyonu, değişken yönetimi ve akıllı isimlendirme özellikleri.
@@ -42,12 +34,10 @@
   link:
     url: https://redpather.selimerdinc.com
     label: Ürün Sayfası
-    icon: external
-
+  
 - name: VeloxCase
   subtitle: Jira ↔ Testmo Senkronizasyon Platformu
   logo: /assets/img/veloxcase-icon.webp
-  status: Aktif Geliştirme
   description: >-
     Jira task'larını otomatik olarak Testmo test senaryolarına dönüştüren entegrasyon aracı. AI destekli
     senaryo oluşturma (Gemini), görsel analiz, çift yönlü linkleme ve çoklu kullanıcı desteği.
@@ -55,12 +45,9 @@
   link:
     url: https://veloxcase.selimerdinc.com
     label: Uygulamayı Aç
-    icon: external
-
+  
 - name: QAUIde
   subtitle: İnteraktif UI Test Platformu
-  icon: 🧪
-  status: Aktif Geliştirme
   description: >-
     Yeni başlayanlar için interaktif UI test deneyim platformu. Radio button, textbox ve diğer UI
     elementlerini gerçek zamanlı test etme ve doğrulama imkanı sunar.
@@ -68,4 +55,4 @@
   link:
     url: https://qauide.selimerdinc.com
     label: Uygulamayı Aç
-    icon: external
+  

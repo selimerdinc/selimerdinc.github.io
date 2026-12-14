@@ -1,0 +1,10 @@
+{%- comment -%}
+  Deneyim yılını hesaplar (Haziran 2022'den bugüne) ve `years` değişkenine yazar.
+  Kullanım: {% include years.html %} ardından {{ years }}.
+{%- endcomment -%}
+{%- assign start_year = 2022 -%}
+{%- assign start_month = 6 -%}
+{%- assign current_year = 'now' | date: '%Y' | plus: 0 -%}
+{%- assign current_month = 'now' | date: '%m' | plus: 0 -%}
+{%- assign years = current_year | minus: start_year -%}
+{%- if current_month < start_month -%}{%- assign years = years | minus: 1 -%}{%- endif -%}
