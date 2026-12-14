@@ -1,0 +1,28 @@
+---
+title: Sayfa bulunamadı
+permalink: /404.html
+sitemap: false
+---
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  {% include head.html %}
+  <meta name="robots" content="noindex">
+</head>
+
+<body>
+  <main class="not-found">
+    <p class="not-found-code" aria-hidden="true">404</p>
+    <h1 class="not-found-title">Bu sayfa bulunamadı</h1>
+    <p class="not-found-text">Aradığın sayfa taşınmış ya da hiç var olmamış olabilir. Test otomasyonunda olduğu gibi: beklenen sonuç bu değildi.</p>
+    <div class="not-found-links">
+      <a class="not-found-button" href="{{ '/' | relative_url }}">Ana sayfaya dön</a>
+      <a class="not-found-link" href="{{ '/#scryno-section' | relative_url }}">Scryno</a>
+      <a class="not-found-link" href="{{ '/#red-pather-section' | relative_url }}">Red Pather</a>
+      <a class="not-found-link" href="{{ '/#medium-articles' | relative_url }}">Makaleler</a>
+    </div>
+  </main>
+</body>
+
+</html>
