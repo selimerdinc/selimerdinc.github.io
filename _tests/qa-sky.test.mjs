@@ -73,3 +73,25 @@ test('JS yokken tuval yok', async () => {
   assert.equal(await page.locator('#landing .qa-sky').count(), 0);
   await context.close();
 });
+
+test('terimler hiçbir an üst üste binmez', async () => {
+  for (const viewport of [{ width: 1366, height: 860 }, { width: 390, height: 844 }]) {
+    const { page, context } = await openPage(browser, server.url, { viewport });
+    await page.waitForLoadState('load');
+    for (let k = 0; k < 12; k++) {
+      const boxes = await page.$eval('#landing .qa-sky', (c) => (c.qaStars || []).map((s) => ({
+        t: s.t, l: s.x, r: s.x + s.wd, top: s.y - s.size, bot: s.y + s.size * 0.3
+      })).filter((b) => b.r > 0 && b.l < c.clientWidth && b.bot > 0 && b.top < c.clientHeight));
+      assert.ok(boxes.length >= 10, 'çok az terim: ' + boxes.length);
+      for (let i = 0; i < boxes.length; i++) {
+        for (let j = i + 1; j < boxes.length; j++) {
+          const a = boxes[i], b = boxes[j];
+          const hit = a.l < b.r && b.l < a.r && a.top < b.bot && b.top < a.bot;
+          assert.ok(!hit, `${viewport.width}px: "${a.t}" ile "${b.t}" üst üste`);
+        }
+      }
+      await page.waitForTimeout(400);
+    }
+    await context.close();
+  }
+});
