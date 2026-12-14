@@ -1,0 +1,24 @@
+{
+  "redpather": {
+    "version": "1.3.3",
+    "tag": "v1.3.3",
+    "title": null,
+    "url": "https://github.com/selimerdinc/redPather/releases/tag/v1.3.3",
+    "date": null,
+    "date_tr": null,
+    "asset_name": null,
+    "asset_url": null,
+    "size_mb": null
+  },
+  "scryno": {
+    "version": "1.0.12",
+    "tag": "build-12",
+    "title": null,
+    "url": "https://github.com/selimerdinc/scryno/releases/tag/build-12",
+    "date": null,
+    "date_tr": null,
+    "asset_name": null,
+    "asset_url": null,
+    "size_mb": null
+  }
+}

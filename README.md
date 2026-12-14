@@ -11,15 +11,23 @@ Kişisel web sitesi: [selimerdinc.com](https://selimerdinc.com). Jekyll ile yaz�
 | Eğitim ve deneyim (`type: work`, `intern` veya `education`) | `_data/timeline.yml` |
 | Teknoloji listeleri | `_data/skills-*.yml` |
 | Medium yazıları (otomatik güncellenir, elle düzenlemeye gerek yok) | `_data/articles.json` |
+| Red Pather / Scryno son sürüm bilgisi (otomatik güncellenir) | `_data/releases.json` |
 | Bölümlerin HTML'i | `_includes/section-*.html` |
 | Stiller | `_sass/main.scss` ve `_sass/sections/_*.scss` |
 | JavaScript | `_js/app.js` |
 
 Yeni proje eklemek için `_data/projects.yml` dosyasına bir girdi eklemen yeterli.
 
-## Medium yazıları
+## Otomatik güncellenen veriler
 
-`.github/workflows/medium.yml` her gün Medium RSS akışını okur ve `_data/articles.json` dosyasını günceller. Yeni yazı varsa commit atar ve Pages derlemesini başlatır. Hemen güncellemek için GitHub'da **Actions → Update Medium articles → Run workflow** yolunu kullan.
+`.github/workflows/site-data.yml` her gün iki şey yapar:
+
+- Medium RSS akışını okuyup `_data/articles.json` dosyasını günceller.
+- Red Pather ve Scryno'nun son GitHub Release'ini okuyup `_data/releases.json` dosyasını günceller. Sürüm, boyut ve tarih bilgisi indirme bölümlerinde görünür.
+
+Değişiklik varsa commit atar ve Pages derlemesini başlatır. Yeni bir sürüm çıkardıktan sonra hemen güncellemek için GitHub'da **Actions → Update site data → Run workflow** yolunu kullan.
+
+Takip edilen ürünleri `.github/scripts/fetch_releases.py` içindeki `PRODUCTS` listesinden değiştirebilirsin.
 
 ## Yerelde çalıştırma
 

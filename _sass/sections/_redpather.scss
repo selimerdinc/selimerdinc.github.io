@@ -53,7 +53,17 @@
 .rp-version {
     margin-top: 20px;
     font-size: 0.85rem;
-    color: #666;
+    color: #9a9a9a;
+
+    a {
+        color: inherit;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+    }
+
+    a:hover {
+        color: #fff;
+    }
 }
 
 .rp-icon {

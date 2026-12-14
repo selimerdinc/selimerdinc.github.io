@@ -1,0 +1,69 @@
+name: Update site data
+
+# Daily refresh of data that lives outside this repository:
+#   _data/articles.json  <- latest Medium posts
+#   _data/releases.json  <- latest Red Pather / Scryno GitHub releases
+on:
+  schedule:
+    - cron: "17 4 * * *" # every day at 04:17 UTC (07:17 TR)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: site-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Each step keeps its file unchanged on failure; the other one still runs.
+      - name: Fetch latest Medium posts
+        id: medium
+        continue-on-error: true
+        run: python3 .github/scripts/fetch_medium.py
+
+      - name: Fetch latest product releases
+        id: releases
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 .github/scripts/fetch_releases.py
+
+      - name: Commit if changed
+        id: commit
+        run: |
+          if git diff --quiet -- _data/articles.json _data/releases.json; then
+            echo "No changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _data/articles.json _data/releases.json
+          git commit -m "Site verileri güncellendi (Medium / sürümler)"
+          git push
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+
+      # Pushes made with GITHUB_TOKEN may not start a Pages build on their own
+      - name: Request GitHub Pages build
+        if: steps.commit.outputs.pushed == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
+
+      # Make a failed fetch visible as a red run, after anything good was saved
+      - name: Report fetch failures
+        if: steps.medium.outcome == 'failure' || steps.releases.outcome == 'failure'
+        run: |
+          echo "::error::Medium: ${{ steps.medium.outcome }}, releases: ${{ steps.releases.outcome }}"
+          exit 1
