@@ -60,10 +60,6 @@
   border-color: #00ab6c;
 }
 
-.contact-card.instagram:hover {
-  border-color: #e4405f;
-}
-
 .contact-icon {
   width: 50px;
   height: 50px;
@@ -91,10 +87,6 @@
   background: rgba(0, 171, 108, 0.15);
 }
 
-.contact-card.instagram .contact-icon {
-  background: rgba(228, 64, 95, 0.15);
-}
-
 .contact-icon svg {
   width: 24px;
   height: 24px;
@@ -114,10 +106,6 @@
 
 .contact-card.medium .contact-icon svg {
   fill: #00ab6c;
-}
-
-.contact-card.instagram .contact-icon svg {
-  fill: #e4405f;
 }
 
 .contact-label {
