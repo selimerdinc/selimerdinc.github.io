@@ -1,9 +1,4 @@
-{%- assign start_year = 2022 -%}
-{%- assign start_month = 6 -%}
-{%- assign current_year = 'now' | date: '%Y' | plus: 0 -%}
-{%- assign current_month = 'now' | date: '%m' | plus: 0 -%}
-{%- assign years = current_year | minus: start_year -%}
-{%- if current_month < start_month -%}{%- assign years = years | minus: 1 -%}{%- endif -%}
+{%- include years.html -%}
 {%- assign ph = '{yıl' | append: '}' -%}
 {%- assign tests = site.data.profile-tests -%}
 {%- assign n = tests | size -%}
@@ -25,7 +20,7 @@
       </ul>
     </div>
 
-    <p class="sr-only">Profil testi: {{ n }} testin {{ n }}'i geçti.
+    <p class="sr-only">Profil testi: {{ n }} test, tamamı geçti.
       {% for t in tests %}{{ t.name | replace: ph, years }}.{% unless forloop.last %} {% endunless %}{% endfor %}</p>
     <div class="terminal" aria-hidden="true">
       <div class="t-bar"><span></span><span></span><span></span><em>profil.robot</em></div>

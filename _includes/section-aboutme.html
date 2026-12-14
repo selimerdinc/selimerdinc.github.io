@@ -1,9 +1,4 @@
-{%- assign start_year = 2022 -%}
-{%- assign start_month = 6 -%}
-{%- assign current_year = 'now' | date: '%Y' | plus: 0 -%}
-{%- assign current_month = 'now' | date: '%m' | plus: 0 -%}
-{%- assign years = current_year | minus: start_year -%}
-{%- if current_month < start_month -%}{%- assign years = years | minus: 1 -%}{%- endif -%}
+{%- include years.html -%}
 <section id="hakkimda" class="section">
   <div class="wrap">
     <h2 class="section-title">{{ site.about_me_title }}</h2>
@@ -12,7 +7,7 @@
       <dl class="stats">
         <div class="stat"><dt class="stat-label">Yıl Deneyim</dt><dd class="stat-value">{{ years }}+</dd></div>
         <div class="stat"><dt class="stat-label">Şirket</dt><dd class="stat-value">4</dd></div>
-        <div class="stat"><dt class="stat-label">Teknik Makale</dt><dd class="stat-value">{{ site.data.articles | size }}+</dd></div>
+        <div class="stat"><dt class="stat-label">Teknik Makale</dt>{%- assign article_count = site.data.articles | size -%}<dd class="stat-value">{{ article_count }}{% if article_count > 0 %}+{% endif %}</dd></div>
         <div class="stat"><dt class="stat-label">Açık Kaynak</dt><dd class="stat-value">10+</dd></div>
       </dl>
     </div>

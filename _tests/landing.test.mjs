@@ -68,6 +68,14 @@ test('erişilebilirlik', async () => {
   const sr = await page.locator('#landing .sr-only').allTextContents();
   const txt = sr.join(' ');
   assert.match(txt, /5/);
-  assert.match(txt, /geçti/);
+  assert.match(txt, /5 test, tamamı geçti/);
+  await context.close();
+});
+
+test('deneyim yılı karşılama ve hakkımda aynı', async () => {
+  const { page, context } = await openPage(browser, server.url);
+  const t = (await page.locator('.terminal .t-line').first().textContent()).match(/en az (\d+) yıl/)[1];
+  const s = (await page.locator('#hakkimda .stat-value').first().innerText()).trim();
+  assert.equal(s, `${t}+`);
   await context.close();
 });

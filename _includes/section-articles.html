@@ -10,7 +10,7 @@
     <ul class="article-list">
       {% for article in site.data.articles limit: 4 %}
       <li class="article-row">
-        <time class="article-date" datetime="{{ article.date }}">{{ article.date_tr }}</time>
+        <time class="article-date" datetime="{{ article.date }}">{{ article.date_tr | default: article.date }}</time>
         <div class="article-body">
           <h3 class="article-title"><a href="{{ article.link | escape }}" target="_blank" rel="noopener noreferrer">{{ article.title | escape }}</a></h3>
           {% if article.description %}<p class="article-desc">{{ article.description | escape }}</p>{% endif %}
