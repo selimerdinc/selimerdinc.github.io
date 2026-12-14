@@ -14,7 +14,7 @@
 #     icon: download | external
 
 - name: Scryno
-  subtitle: Free Android & iPhone Mirroring
+  subtitle: Ücretsiz Android & iPhone Yansıtma
   logo: /assets/img/scryno-icon.webp
   status: Aktif Geliştirme • Homebrew Cask
   accent: indigo
@@ -29,13 +29,13 @@
     icon: download
 
 - name: Red Pather
-  subtitle: QA Element Inspector & XPath Generator
+  subtitle: QA Element Denetleyici & XPath Üretici
   logo: /assets/img/rplogo.webp
   status: Aktif Geliştirme
   description: >-
     iOS ve Android uygulamaları için AI destekli element analizi ve XPath üretimi yapan masaüstü
     uygulaması. Appium grid entegrasyonu, değişken yönetimi ve akıllı isimlendirme özellikleri.
-  tags: [Python, Flask, Appium, AI, Desktop App]
+  tags: [Python, Flask, Appium, AI, Masaüstü Uygulaması]
   link:
     url: "#red-pather-section"
     label: İndir
@@ -61,7 +61,7 @@
   description: >-
     Yeni başlayanlar için interaktif UI test deneyim platformu. Radio button, textbox ve diğer UI
     elementlerini gerçek zamanlı test etme ve doğrulama imkanı sunar.
-  tags: [Python, Flask, UI Testing, Interactive]
+  tags: [Python, Flask, UI Testi, İnteraktif]
   link:
     url: https://qauide.selimerdinc.com
     label: Uygulamayı Aç

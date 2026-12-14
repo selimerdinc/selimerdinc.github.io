@@ -65,7 +65,7 @@ about_me_description: Test otomasyonu ve kalite güvence alanında uzmanlaşmı�
 # > setting this to false, will omit the Skills section
 show_skills_card: true
 # about_me_title: The will be displayed as the title in the Skills section
-skills_title: Teknoloji Stack'i
+skills_title: Kullandığım Teknolojiler
 
 # TIMELINE SECTION
 # show_timeline_card:
