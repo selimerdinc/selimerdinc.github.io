@@ -1,3 +1,5 @@
+<section id="hakkimda" class="section">
+<div class="wrap">
 {% assign start_year = 2022 %}
 {% assign current_year = 'now' | date: '%Y' | plus: 0 %}
 {% assign years_exp = current_year | minus: start_year %}
@@ -6,7 +8,7 @@
 
 <div class="about-section">
     <div class="about-main">
-        <div class="about-info" data-aos="fade-up">
+        <div class="about-info">
 
             <div class="about-intro">
                 <h2>Selim Erdinç</h2>
@@ -69,7 +71,7 @@
             </div>
         </div>
 
-        <div class="about-stats" data-aos="fade-up" data-aos-delay="100">
+        <div class="about-stats">
             <div class="stat-card">
                 <span class="stat-icon">💼</span>
                 <div class="stat-number">{{ years_exp }}+</div>
@@ -100,3 +102,5 @@
         </div>
     </div>
 </div>
+</div>
+</section>

@@ -1,3 +1,5 @@
+<section id="makaleler" class="section">
+<div class="wrap">
 <div class="articles-premium">
   <div class="articles-header">
     <h2 class="title"><span>Makaleler</span></h2>
@@ -11,7 +13,7 @@
   <div class="projects-grid" id="medium-articles">
     {% for article in site.data.articles %}
     {%- assign delay = forloop.index0 | times: 50 -%}
-    <div class="project-card" data-aos="fade-up" data-aos-delay="{{ delay }}">
+    <div class="project-card">
       <div class="project-header">
         <span class="project-icon" aria-hidden="true">📝</span>
         <h3 class="project-title">{{ article.title | escape }}</h3>
@@ -39,3 +41,6 @@
     <a href="https://medium.com/@{{ site.medium_username }}" target="_blank" rel="noopener noreferrer">Tüm yazılar Medium'da →</a>
   </p>
 </div>
+
+</div>
+</section>

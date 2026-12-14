@@ -1,3 +1,5 @@
+<section id="teknolojiler" class="section">
+<div class="wrap">
 <h2 class="title">{{site.skills_title}}</h2>
 
 {% assign start_year = 2022 %}
@@ -7,7 +9,7 @@
 {% assign years_diff = current_year | minus: start_year %}
 {% if current_month < start_month %} {% assign years_diff=years_diff | minus: 1 %} {% endif %}
   <div class="skills-container">
-    <div class="skills-summary" data-aos="fade-up">
+    <div class="skills-summary">
       <div class="summary-stat">
         <div class="summary-number">{{ site.data.skills-languages | size }}</div>
         <div class="summary-label">Programlama Dili</div>
@@ -28,7 +30,7 @@
 
     <div class="skills-grid">
       {% for language in site.data.skills-languages %}
-      <div class="language-card {{ language.name | downcase }}" data-aos="fade-up">
+      <div class="language-card {{ language.name | downcase }}">
         <div class="language-header">
           <span class="language-icon">{{ language.icon }}</span>
           <h3 class="language-name">{{ language.name }}</h3>
@@ -45,7 +47,7 @@
       {% endfor %}
     </div>
 
-    <div class="tools-section" data-aos="fade-up">
+    <div class="tools-section">
       <div class="tools-header">
         <span class="tools-icon">⚡</span>
         <h3 class="tools-title">DevOps, CI/CD & Araçlar</h3>
@@ -82,3 +84,5 @@
       </div>
     </div>
   </div>
+</div>
+</section>

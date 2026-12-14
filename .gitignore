@@ -10,3 +10,4 @@ node_modules
 .bundle
 vendor
 __pycache__
+_tests/.site/

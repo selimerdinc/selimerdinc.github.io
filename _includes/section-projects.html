@@ -1,3 +1,5 @@
+<section id="projeler" class="section">
+<div class="wrap">
 <div class="projects-premium">
   <div class="projects-header">
     <h2 class="title"><span>{{site.projects_title}}</span></h2>
@@ -7,7 +9,7 @@
   <div class="projects-grid">
     {% for project in site.data.projects %}
     {%- assign delay = forloop.index0 | minus: 1 | times: 100 -%}
-    <div class="project-card{% if project.accent %} accent-{{ project.accent }}{% endif %}" data-aos="fade-up"{% if delay > 0 %} data-aos-delay="{{ delay }}"{% endif %}>
+    <div class="project-card{% if project.accent %} accent-{{ project.accent }}{% endif %}"{% if delay > 0 %}{% endif %}>
       <div class="project-header">
         {% if project.logo %}
         <img src="{{ project.logo | relative_url }}" width="256" height="256" loading="lazy" decoding="async" alt="{{ project.name }}" class="project-logo">
@@ -52,3 +54,6 @@
     {% endfor %}
   </div>
 </div>
+
+</div>
+</section>

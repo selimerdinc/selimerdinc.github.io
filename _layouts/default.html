@@ -6,44 +6,15 @@
 </head>
 
 <body>
+  <a class="skip-link" href="#main">İçeriğe geç</a>
   {% include landing-page.html %}
-  <main class="layout" id="main">
-    {%if site.show_aboutme_card %}
-    <section class="card neumorphism-card-big">
-      {% include section-aboutme.html %}
-    </section>
-    {% endif %}
-    {%if site.show_skills_card %}
-    <section class="card neumorphism-card-big">
-      {% include section-skills.html %}
-    </section>
-    {% endif %}
-    {%if site.show_timeline_card %}
-    <section class="card neumorphism-card-big">
-      {% include section-timeline.html %}
-    </section>
-    {% endif %}
-    {%if site.show_projects_card %}
-    <section class="card neumorphism-card-big">
-      {% include section-projects.html %}
-    </section>
-    {% endif %}
-    {%if site.show_articles_card %}
-    <section class="card neumorphism-card-big">
-      {% include section-articles.html %}
-    </section>
-    {% endif %}
-    {%if site.show_scryno_card %}
-    {% include section-scryno.html %}
-    {% endif %}
-    {%if site.show_redpather_card %}
-    {% include section-redpather.html %}
-    {% endif %}
-    {%if site.show_contact_card %}
-    <section class="card neumorphism-card-big">
-      {% include section-contact.html %}
-    </section>
-    {% endif %}
+  <main id="main">
+    {% if site.show_aboutme_card %}{% include section-aboutme.html %}{% endif %}
+    {% if site.show_projects_card %}{% include section-projects.html %}{% endif %}
+    {% if site.show_timeline_card %}{% include section-timeline.html %}{% endif %}
+    {% if site.show_skills_card %}{% include section-skills.html %}{% endif %}
+    {% if site.show_articles_card %}{% include section-articles.html %}{% endif %}
+    {% if site.show_contact_card %}{% include section-contact.html %}{% endif %}
   </main>
   {% include footer.html %}
 </body>
