@@ -24,9 +24,9 @@
     kaydı özellikleri sunar.
   tags: [Electron, React, TypeScript, Swift, Homebrew]
   link:
-    url: "#scryno-section"
-    label: İndir & Rehber
-    icon: download
+    url: https://scryno.selimerdinc.com
+    label: Ürün Sayfası
+    icon: external
 
 - name: Red Pather
   subtitle: QA Element Denetleyici & XPath Üretici
@@ -37,9 +37,9 @@
     uygulaması. Appium grid entegrasyonu, değişken yönetimi ve akıllı isimlendirme özellikleri.
   tags: [Python, Flask, Appium, AI, Masaüstü Uygulaması]
   link:
-    url: "#red-pather-section"
-    label: İndir
-    icon: download
+    url: https://redpather.selimerdinc.com
+    label: Ürün Sayfası
+    icon: external
 
 - name: VeloxCase
   subtitle: Jira ↔ Testmo Senkronizasyon Platformu

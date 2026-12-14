@@ -66,92 +66,12 @@
     }
 }
 
-.rp-security-note {
-    margin-top: 35px;
-    background: rgba(255, 59, 48, 0.03);
-    border: 1px solid rgba(255, 59, 48, 0.1);
-    border-radius: 20px;
-    padding: 20px;
-    text-align: left;
-    max-width: 500px;
-    margin-left: auto;
-    margin-right: auto;
+.rp-more {
+  margin: 14px 0 0;
+  font-size: 0.85rem;
+  color: #9ca3af;
 }
 
-.rp-security-header {
-    color: #ff3b30;
-    font-weight: 700;
-    font-size: 0.7rem;
-    letter-spacing: 1px;
-    margin-bottom: 10px;
-    display: flex;
-    align-items: center;
-}
-
-.rp-steps {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-.rp-steps li {
-    position: relative;
-    padding-left: 28px;
-    font-size: 0.8rem;
-    color: #a0a0a0;
-    margin-bottom: 8px;
-    line-height: 1.5;
-}
-
-.rp-steps li span {
-    position: absolute;
-    left: 0;
-    top: 2px;
-    background: #ff3b30;
-    color: #fff;
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 9px;
-    font-weight: 800;
-}
-
-.rp-steps b {
-    color: #ccc;
-}
-
-.rp-terminal {
-    background: rgba(0, 0, 0, 0.2);
-    border-radius: 12px;
-    padding: 15px;
-    margin: 15px 0;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 0.7rem;
-    color: #ff3b30;
-    border: 1px solid rgba(255, 59, 48, 0.1);
-    position: relative;
-    overflow: hidden;
-}
-
-.rp-terminal::before {
-    content: "HIZLI ÇÖZÜM";
-    position: absolute;
-    top: 0;
-    right: 0;
-    background: rgba(255, 59, 48, 0.1);
-    padding: 2px 8px;
-    font-size: 0.5rem;
-    font-weight: 800;
-    border-bottom-left-radius: 8px;
-}
-
-.rp-terminal code {
-    display: block;
-    margin-top: 5px;
-    color: #ccc;
-    opacity: 0.9;
-    word-break: break-all;
+.rp-more a {
+  color: #ff6f8e;
 }
