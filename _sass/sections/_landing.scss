@@ -228,27 +228,270 @@
   }
 }
 
-/* Tek orkestre an: satırlar bir kez, sırayla. */
-@keyframes t-in {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
+/* Hücre: koşuyor noktaları ve PASS aynı yerde üst üste */
+.t-cell {
+  display: inline-grid;
 
-  to {
-    opacity: 1;
-    transform: none;
+  > * {
+    grid-area: 1 / 1;
   }
 }
 
-.terminal.is-running {
-  .t-line,
-  .t-summary {
-    animation: t-in 0.35s ease-out both;
-    animation-delay: calc(var(--i) * 0.38s + 0.5s);
+.t-run {
+  color: $faint;
+  visibility: hidden;
+}
+
+.t-cmd-text {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  white-space: nowrap;
+}
+
+.t-caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.15em;
+  margin-left: 2px;
+  background: $accent;
+  opacity: 0;
+  vertical-align: -0.22em;
+}
+
+/* Terminal: fareyle hafif eğim (--rx/--ry app.js'ten) */
+.terminal-wrap {
+  min-width: 0;
+  perspective: 1400px;
+}
+
+.terminal {
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 0.6s $ease;
+}
+
+/* Kaydırma derinliği (--scroll: px, app.js) */
+.landing-text {
+  transform: translateY(calc(var(--scroll, 0) * 0.22px));
+  opacity: calc(1 - var(--scroll, 0) / 900);
+}
+
+.terminal-wrap {
+  transform: translateY(calc(var(--scroll, 0) * 0.1px));
+}
+
+/* Kaydır işareti */
+.scroll-cue {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  width: 1px;
+  height: 3rem;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+  opacity: calc(1 - var(--scroll, 0) / 200);
+
+  span {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1px;
+    height: 40%;
+    background: $accent;
+    animation: cue 2.2s $ease infinite;
+  }
+
+  @media (max-height: 640px), (max-width: $md) {
+    display: none;
+  }
+}
+
+@keyframes cue {
+  from {
+    transform: translateY(-100%);
+  }
+
+  to {
+    transform: translateY(260%);
+  }
+}
+
+/* İmleci izleyen parlak noktalar (--sx/--sy app.js) */
+.landing-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 80, 110, 0.55) 1px, transparent 1.4px);
+  background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(180px circle at var(--sx, -500px) var(--sy, -500px), #000, transparent 75%);
+  mask-image: radial-gradient(180px circle at var(--sx, -500px) var(--sy, -500px), #000, transparent 75%);
+}
+
+.landing-glow-2 {
+  top: auto;
+  bottom: -26rem;
+  left: -18rem;
+  width: 40rem;
+  height: 40rem;
+  background: radial-gradient(circle, rgba(120, 60, 255, 0.08), transparent 62%);
+  animation-duration: 28s;
+  animation-direction: alternate-reverse;
+}
+
+/* ------------------------------------------------------------------
+   Açılış koreografisi (yalnız html.intro; head.html'deki betik ekler).
+   Hepsi `backwards` dolgulu: bitince öğeler doğal (görünür) hâline döner.
+   ------------------------------------------------------------------ */
+
+$line-start: 1.85s;
+$line-step: 0.42s;
+$run: 0.34s;
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+@keyframes word {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+@keyframes window-in {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.96) rotateX(8deg);
+  }
+}
+
+@keyframes type {
+  from {
+    width: 0;
+  }
+}
+
+@keyframes caret-blink {
+  0% {
+    opacity: 1;
+  }
+
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes t-in {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+}
+
+@keyframes t-run {
+  from,
+  to {
+    visibility: visible;
+  }
+}
+
+@keyframes dots {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes t-pass {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+
+  60% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+}
+
+@keyframes glow-pass {
+  from {
+    text-shadow: 0 0 14px rgba($pass, 0.9);
+  }
+}
+
+html.intro {
+  .landing-role {
+    animation: rise 0.8s $ease 0.1s backwards;
+  }
+
+  .landing-name .w {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+
+    > span {
+      display: inline-block;
+      animation: word 1s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+      animation-delay: calc(0.22s + var(--w) * 0.12s);
+    }
+  }
+
+  .landing-lead {
+    animation: rise 0.9s $ease 0.65s backwards;
+  }
+
+  .landing-actions {
+    animation: rise 0.9s $ease 0.8s backwards;
+  }
+
+  .landing-social {
+    animation: rise 0.9s $ease 0.95s backwards;
+  }
+
+  .terminal {
+    animation: window-in 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.4s backwards;
+  }
+
+  .t-cmd-text {
+    width: 18ch;
+    animation: type 0.6s steps(18) 1s backwards;
+  }
+
+  .t-caret {
+    animation: caret-blink 0.9s step-end 0.6s 2 backwards;
+  }
+
+  .t-suite {
+    animation: rise 0.5s $ease 1.65s backwards;
+  }
+
+  .t-line {
+    animation: t-in 0.35s $ease backwards;
+    animation-delay: calc(#{$line-start} + var(--i) * #{$line-step});
+  }
+
+  .t-run {
+    animation: t-run $run linear backwards, dots 0.17s linear 2;
+    animation-delay: calc(#{$line-start} + var(--i) * #{$line-step});
+  }
+
+  .t-pass {
+    animation: t-pass 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) backwards, glow-pass 1.2s ease-out backwards;
+    animation-delay: calc(#{$line-start} + var(--i) * #{$line-step} + #{$run});
   }
 
   .t-summary {
-    animation-delay: calc(var(--i) * 0.38s + 0.75s);
+    animation: rise 0.6s $ease backwards;
+    animation-delay: calc(#{$line-start} + var(--i) * #{$line-step} + 0.25s);
+  }
+
+  .scroll-cue {
+    animation: rise 1s $ease 4.4s backwards;
   }
 }

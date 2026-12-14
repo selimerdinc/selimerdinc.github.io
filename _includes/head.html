@@ -1,7 +1,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111214">
-  <script>document.documentElement.classList.add('js');</script>
+  <script>
+    document.documentElement.classList.add('js');
+    // Açılış koreografisi: yalnız hareket serbestken; JS yoksa ya da azaltılmışsa sayfa durağan ve tam görünür.
+    if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+      document.documentElement.classList.add('intro');
+    }
+  </script>
 
   {% seo %}
 
