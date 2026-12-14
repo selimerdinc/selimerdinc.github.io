@@ -193,40 +193,71 @@
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     var w = 0, h = 0, stars = [], mouse = null, last = 0, running = false, visible = true;
     var count = window.innerWidth < 600 ? 22 : 44;
+    var LANE = 30, GAP = 28;
     canvas.dataset.terms = String(count);
 
-    function seed(i) {
-      var z = 0.25 + Math.random() * 0.75;
-      return {
-        t: QA_TERMS[i % QA_TERMS.length], x: Math.random() * w, y: Math.random() * h, z: z,
-        vx: -(4 + z * 10), vy: -(2 + z * 5), ph: Math.random() * Math.PI * 2, hot: 0
-      };
+    function fontFor(size) {
+      return '600 ' + size.toFixed(1) + 'px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+    }
+    // Her terim yatay bir şeride oturur. Şeritteki herkes aynı hızla akar, şeritler de yazı
+    // boyundan geniş aralıklı; böylece terimler hiçbir an üst üste binmez. Derinlik (boyut,
+    // parlaklık, hız) şeritten gelir.
+    function build() {
+      stars = [];
+      var n = Math.max(1, Math.floor((h - 10) / LANE));
+      var lanes = [];
+      for (var l = 0; l < n; l++) {
+        var z = 0.25 + Math.random() * 0.75;
+        lanes.push({ y: 22 + l * LANE + Math.random() * 4, z: z, size: 9 + z * 6, v: -(5 + z * 12), items: [] });
+      }
+      for (var i = 0; i < count; i++) {
+        var t = QA_TERMS[i % QA_TERMS.length];
+        for (var tries = 0; tries < 30; tries++) {
+          var lane = lanes[Math.floor(Math.random() * n)];
+          ctx.font = fontFor(lane.size);
+          var wd = ctx.measureText(t).width;
+          var x = Math.random() * w;
+          var free = lane.items.every(function (o) { return x + wd + GAP < o.x || o.x + o.wd + GAP < x; });
+          if (!free) continue;
+          var s = { t: t, x: x, y: lane.y, z: lane.z, size: lane.size, wd: wd, lane: lane,
+            ph: Math.random() * Math.PI * 2, hot: 0 };
+          lane.items.push(s); stars.push(s);
+          break;
+        }
+      }
+      canvas.qaStars = stars;
     }
     function size() {
-      w = landing.clientWidth; h = landing.clientHeight;
+      var nw = landing.clientWidth, nh = landing.clientHeight;
+      var rebuild = !stars.length || nw !== w || Math.abs(nh - h) > 120; // mobil adres çubuğu yüzünden sıfırlanmasın
+      w = nw; h = nh;
       canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
       canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      if (!stars.length) for (var i = 0; i < count; i++) stars.push(seed(i));
+      if (rebuild) build();
     }
     function draw(t, dt) {
       ctx.clearRect(0, 0, w, h);
       var hot = 0;
       for (var i = 0; i < stars.length; i++) {
         var s = stars[i];
-        s.x += s.vx * dt; s.y += s.vy * dt;
-        if (s.x < -160) s.x = w + 20;
-        if (s.y < -20) s.y = h + 20;
+        s.x += s.lane.v * dt;
+        if (s.x + s.wd < -20) {
+          // Soldan çıkan terim, şeridindeki en sağdaki terimin arkasından yeniden girer.
+          var right = w + 20 + Math.random() * 160;
+          s.lane.items.forEach(function (o) { if (o !== s) right = Math.max(right, o.x + o.wd + GAP); });
+          s.x = right;
+        }
         var twinkle = 0.65 + 0.35 * Math.sin(t / 900 + s.ph);
         var near = 0;
         if (mouse) {
-          var d = Math.hypot(s.x - mouse.x, s.y - mouse.y);
+          var d = Math.hypot(s.x + s.wd / 2 - mouse.x, s.y - s.size / 3 - mouse.y);
           near = Math.max(0, 1 - d / 170);
         }
         s.hot += (near - s.hot) * Math.min(1, dt * 8);
         if (s.hot > 0.15) hot++;
         var a = (0.07 + s.z * 0.16) * twinkle + s.hot * 0.7;
-        ctx.font = (600) + ' ' + (9 + s.z * 6).toFixed(1) + 'px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+        ctx.font = fontFor(s.size);
         var r = Math.round(236 + (255 - 236) * s.hot), g = Math.round(235 - 160 * s.hot), b = Math.round(232 - 140 * s.hot);
         ctx.fillStyle = 'rgba(' + r + ',' + g + ',' + b + ',' + a.toFixed(3) + ')';
         if (s.hot > 0.3) { ctx.shadowColor = 'rgba(255,7,58,' + (s.hot * 0.8).toFixed(2) + ')'; ctx.shadowBlur = 12 * s.hot; }
