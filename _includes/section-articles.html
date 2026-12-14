@@ -5,11 +5,11 @@
 <section id="makaleler" class="section">
   <div class="wrap">
     <h2 class="section-title">Makaleler</h2>
-    <p class="section-lead">Test otomasyonu ve geliştirdiğim araçlar üzerine Medium'da yazıyorum.</p>
+    <p class="section-lead reveal">Test otomasyonu ve geliştirdiğim araçlar üzerine Medium'da yazıyorum.</p>
     {% if site.data.articles.size > 0 %}
     <ul class="article-list">
       {% for article in site.data.articles limit: 4 %}
-      <li class="article-row">
+      <li class="article-row reveal" style="--d: {{ forloop.index0 }}">
         <time class="article-date" datetime="{{ article.date }}">{{ article.date_tr | default: article.date }}</time>
         <div class="article-body">
           <h3 class="article-title"><a href="{{ article.link | escape }}" target="_blank" rel="noopener noreferrer">{{ article.title | escape }}</a></h3>
@@ -24,6 +24,6 @@
       {% endfor %}
     </ul>
     {% endif %}
-    <p class="article-more"><a href="https://medium.com/@{{ site.medium_username }}" target="_blank" rel="noopener noreferrer">Tüm yazılar Medium'da</a></p>
+    <p class="article-more reveal"><a href="https://medium.com/@{{ site.medium_username }}" target="_blank" rel="noopener noreferrer">Tüm yazılar Medium'da</a></p>
   </div>
 </section>

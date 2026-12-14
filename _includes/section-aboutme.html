@@ -3,12 +3,12 @@
   <div class="wrap">
     <h2 class="section-title">{{ site.about_me_title }}</h2>
     <div class="about-grid">
-      <p class="about-text">{{ site.about_me_description }}</p>
-      <dl class="stats">
-        <div class="stat"><dt class="stat-label">Yıl Deneyim</dt><dd class="stat-value">{{ years }}+</dd></div>
-        <div class="stat"><dt class="stat-label">Şirket</dt><dd class="stat-value">4</dd></div>
-        <div class="stat"><dt class="stat-label">Teknik Makale</dt>{%- assign article_count = site.data.articles | size -%}<dd class="stat-value">{{ article_count }}{% if article_count > 0 %}+{% endif %}</dd></div>
-        <div class="stat"><dt class="stat-label">Açık Kaynak</dt><dd class="stat-value">10+</dd></div>
+      <p class="about-text reveal">{{ site.about_me_description }}</p>
+      <dl class="stats reveal">
+        <div class="stat"><dt class="stat-label">Yıl Deneyim</dt><dd class="stat-value" data-final="{{ years }}+">{{ years }}+</dd></div>
+        <div class="stat"><dt class="stat-label">Şirket</dt><dd class="stat-value" data-final="4">4</dd></div>
+        <div class="stat"><dt class="stat-label">Teknik Makale</dt>{%- assign article_count = site.data.articles | size -%}<dd class="stat-value" data-final="{{ article_count }}{% if article_count > 0 %}+{% endif %}">{{ article_count }}{% if article_count > 0 %}+{% endif %}</dd></div>
+        <div class="stat"><dt class="stat-label">Açık Kaynak</dt><dd class="stat-value" data-final="10+">10+</dd></div>
       </dl>
     </div>
   </div>

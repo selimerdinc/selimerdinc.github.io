@@ -7,6 +7,20 @@
 
 <body>
   <a class="skip-link" href="#main">İçeriğe geç</a>
+  <nav class="topnav" aria-label="Bölümler">
+    <div class="wrap topnav-inner">
+      <a class="topnav-name" href="#landing">Selim Erdinç</a>
+      <ul class="topnav-links">
+        <li><a href="#hakkimda">Hakkımda</a></li>
+        <li><a href="#projeler">Projeler</a></li>
+        <li><a href="#deneyim">Deneyim</a></li>
+        <li><a href="#teknolojiler">Teknolojiler</a></li>
+        <li><a href="#makaleler">Makaleler</a></li>
+        <li><a href="#iletisim">İletişim</a></li>
+      </ul>
+    </div>
+    <span class="topnav-progress" aria-hidden="true"></span>
+  </nav>
   {% include landing-page.html %}
   <main id="main">
     {% if site.show_aboutme_card %}{% include section-aboutme.html %}{% endif %}

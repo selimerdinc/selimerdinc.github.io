@@ -30,11 +30,7 @@
   line-height: 1.4;
 
   a {
-    text-decoration: none;
-
-    &:hover {
-      text-decoration: underline;
-    }
+    @extend %grow-line;
   }
 }
 
@@ -55,4 +51,8 @@
 .article-more {
   margin-top: 1.75rem;
   font-weight: 600;
+
+  a {
+    @extend %grow-line;
+  }
 }
