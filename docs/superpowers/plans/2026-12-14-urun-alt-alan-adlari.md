@@ -4,7 +4,7 @@
 
 **Goal:** scryno.selimerdinc.com ve redpather.selimerdinc.com adreslerinde, her ürünün kendi deposunun `docs/` klasöründen yayınlanan modern Türkçe ürün sayfaları; ana sitede bunlara kısa kartlar.
 
-**Architecture:** Her ürün deposunda `docs/` altında düz HTML/CSS + tek küçük `app.js` (sürüm bilgisi, kopyala). GitHub Pages "Deploy from a branch: main /docs", Jekyll açık kalır (yalnızca `_test/` gibi alt çizgili klasörleri yayından düşürmek için; HTML'ler ön bilgi içermediği için olduğu gibi kopyalanır). Ana site (Jekyll) yalnızca veri ve şablon değişikliği alır.
+**Architecture:** Her ürün deposunda `docs/` altında düz HTML/CSS + tek küçük `app.js` (sürüm bilgisi, kopyala). `site.yml` iş akışı `docs/` içeriğini (`_test/` hariç) SSH ile kullanıcının Oracle sunucusundaki `/var/www/<ürün>/` klasörüne kopyalar; Nginx statik sunar, Cloudflare önünde. Ana site (Jekyll) yalnızca veri ve şablon değişikliği alır.
 
 **Tech Stack:** HTML5, CSS (custom properties, grid), vanilla JS (ES2020), Node 22 `node:test` + Playwright (ortamda kurulu) testler için.
 
@@ -62,7 +62,7 @@
 ### Task 2: Scryno — sayfa, stil, görseller, yayın dosyaları
 
 **Files:**
-- Create: `/home/user/scryno/docs/index.html`, `docs/404.html`, `docs/CNAME` (`scryno.selimerdinc.com`), `docs/assets/style.css`, `docs/assets/icon.webp` (256 px, `build/icon.png`'den), `docs/assets/icon-192.png`, `docs/assets/favicon-32.png`, `docs/assets/apple-touch-icon.png` (180), `docs/assets/og-image.png` (1200×630)
+- Create: `/home/user/scryno/docs/index.html`, `docs/404.html`, `docs/assets/style.css`, `docs/assets/icon.webp` (256 px, `build/icon.png`'den), `docs/assets/icon-192.png`, `docs/assets/favicon-32.png`, `docs/assets/apple-touch-icon.png` (180), `docs/assets/og-image.png` (1200×630)
 - Modify: `docs/_test/app.test.mjs` (fixture yerine `index.html` kullan; `fixture.html` silinir)
 - Test: `/home/user/scryno/docs/_test/page.test.mjs`
 
@@ -85,9 +85,12 @@
 ### Task 3: Scryno — sürüm iş akışı, README, PR
 
 **Files:**
-- Modify: `/home/user/scryno/.github/workflows/release.yml` (`on.push.paths-ignore: ['docs/**']`), `/home/user/scryno/README.md` (başlığın altına `🌐 https://scryno.selimerdinc.com`)
+- Modify: `/home/user/scryno/.github/workflows/release.yml` (`on.push.paths-ignore: ['docs/**', 'deploy/**', '.github/workflows/site.yml']`), `/home/user/scryno/README.md` (başlığın altına `🌐 https://scryno.selimerdinc.com`)
+- Create: `/home/user/scryno/.github/workflows/site.yml`, `/home/user/scryno/deploy/site-kurulum.sh`
 
-- [ ] **Step 1:** Düzenlemeleri yap; `python3 -c "import yaml,sys;print(yaml.safe_load(open('.github/workflows/release.yml'))[True]['push'])"` — Expected: `{'branches': ['main'], 'paths-ignore': ['docs/**']}`.
+- [ ] **Step 1:** Düzenlemeleri yap; `python3 -c "import yaml;print(yaml.safe_load(open('.github/workflows/release.yml'))[True]['push'])"` — Expected: `branches: ['main']` ve üç `paths-ignore` girdisi.
+- [ ] **Step 1b: `site.yml`** — `on: push: branches [main], paths ['docs/**', '.github/workflows/site.yml']` + `workflow_dispatch`; adımlar: checkout, `rm -rf docs/_test`, `appleboy/scp-action@v0.1.7` (`source: docs/*`, `target: /var/www/scryno`, `strip_components: 1`, `rm: false`), secret'lar `SSH_HOST`/`SSH_USERNAME`/`SSH_KEY`. `concurrency: site-deploy`. Doğrulama: `actionlint` (yoksa `python3 -c yaml.safe_load`).
+- [ ] **Step 1c: `deploy/site-kurulum.sh <ürün>`** — `set -euo pipefail`; argüman `scryno|redpather` dışında çıkış 1; idempotent (var olan Nginx dosyası ve sertifika yeniden yazılmaz/istenmez); Nginx bloğu: `listen 80`, `server_name <ürün>.selimerdinc.com`, `root /var/www/<ürün>`, `try_files $uri $uri/ =404`, `error_page 404 /404.html`, güvenlik başlıkları (VeloxCase'teki set; CSP `default-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' data:; style-src 'self'; script-src 'self'`), `location /assets/ { expires 30d; }`, `gzip on` türleri. Sonra `nginx -t && systemctl reload nginx` ve `certbot --nginx -d … --non-interactive --agree-tos --redirect -m` yerine `--register-unsafely-without-email` değil — e-posta argüman olarak opsiyonel ikinci parametre. Doğrulama: `bash -n` ve `shellcheck` (varsa); Nginx bloğunu Docker yoksa `nginx -t -c` ile yerelde test et (nginx kuruluysa).
 - [ ] **Step 2: Commit + push** `git -c push.negotiate=true push -u origin claude/clever-babbage-mdn43x`.
 - [ ] **Step 3: PR aç** (`gh api repos/selimerdinc/scryno/pulls`), gövdede birleştirmenin `[skip ci]` ile yapılacağı yazılır. Kullanıcı onayı gelince: `gh api -X PUT …/pulls/N/merge -f merge_method=squash -f commit_title="Ürün tanıtım sitesi (docs/) [skip ci]"`.
 - [ ] **Step 4: Verify** birleştirmeden sonra `gh api repos/selimerdinc/scryno/actions/runs?per_page=3` — Expected: birleştirme commit'i için "macOS sürümü" çalışması yok.
@@ -95,7 +98,7 @@
 ### Task 4: Red Pather — site ve PR
 
 **Files:**
-- Create: `/home/user/redpather/docs/` altında Task 1–2 ile aynı dosya seti; `CNAME` `redpather.selimerdinc.com`; ikon kaynağı `static/img/rplogo.png`.
+- Create: `/home/user/redpather/docs/` altında Task 1–2 ile aynı dosya seti; ikon kaynağı `static/img/rplogo.png`; Task 3'teki `site.yml` ve `deploy/site-kurulum.sh` kopyası (`redpather` değerleriyle).
 - Modify: `/home/user/redpather/README.md` (site bağlantısı satırı).
 - Test: `docs/_test/app.test.mjs`, `docs/_test/page.test.mjs` (Scryno'dan kopya, değerler değişir)
 
@@ -108,12 +111,11 @@
 - [ ] **Step 4: Run** — Expected: PASS; ekran görüntülerini incele.
 - [ ] **Step 5: Commit, push, PR.** Red Pather sürümleri yalnızca `v*` etiketinde tetiklendiği için `[skip ci]` gerekmez; normal squash.
 
-### Task 5: Yayın — Pages ve alan adları
+### Task 5: Yayın — sunucu ve alan adları
 
-- [ ] **Step 1:** Her iki PR birleştikten sonra `gh api -X POST repos/selimerdinc/<repo>/pages -f 'source[branch]=main' -f 'source[path]=/docs'`. Reddedilirse kullanıcıya Settings → Pages adımlarını ver.
-- [ ] **Step 2:** `gh api repos/selimerdinc/<repo>/pages --jq '.cname,.status,.https_certificate.state'` — Expected: alan adı doğru, `built`, sertifika `approved`. (Kullanıcının Cloudflare CNAME kayıtları gri bulutta olmalı.)
-- [ ] **Step 3:** `gh api -X PUT repos/selimerdinc/<repo>/pages -F https_enforced=true`.
-- [ ] **Step 4: Verify** `curl -sI https://scryno.selimerdinc.com/` ve `https://redpather.selimerdinc.com/` — Expected: `HTTP/2 200`. (Ortam bu hostlara erişemezse kullanıcıdan tarayıcıda doğrulamasını iste.)
+- [ ] **Step 1:** Kullanıcı: Cloudflare A kayıtları, secret'lar, `sudo bash site-kurulum.sh scryno` ve `… redpather`.
+- [ ] **Step 2:** "Siteyi yayınla" iş akışını her iki depoda çalıştır (birleştirme push'u tetikler; değilse kullanıcı Actions'tan elle çalıştırır). `gh api repos/selimerdinc/<repo>/actions/runs?per_page=3` — Expected: `site.yml` çalışması `success`.
+- [ ] **Step 3: Verify** kullanıcıdan iki adresi tarayıcıda açmasını iste (bu ortam o hostlara erişemez). Expected: sayfa, kilit simgesi, İndir butonunda güncel sürüm.
 
 ### Task 6: Ana site — kısa kartlar ve bağlantılar
 

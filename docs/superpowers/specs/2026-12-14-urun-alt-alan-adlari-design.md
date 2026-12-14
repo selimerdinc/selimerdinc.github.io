@@ -29,15 +29,18 @@ hemen anlasın ve tek tıkla son sürümü indirebilsin.
 
 ## Kısıtlar
 
-- Bir GitHub Pages sitesi tek alan adı taşır; bu yüzden her ürün kendi deposunda yayınlanır.
-- DNS, Vercel'de değil; kayıtları kullanıcı alan adı sağlayıcısında ekler.
+- Barındırma: kullanıcının Oracle Cloud sunucusu `140.238.247.185` (kullanıcı `ubuntu`, sistem Nginx'i,
+  certbot), qauide ve veloxcase ile aynı. DNS Cloudflare'de; A kaydı, turuncu bulut.
+  (Kullanıcı kararı: GitHub Pages yerine "sunucu tarafına atalım".)
+- Bu oturum sunucuya erişemez; sunucudaki tek seferlik kurulumu kullanıcı çalıştırır.
 - Scryno'nun `.github/workflows/release.yml` iş akışı `main`'e her push'ta sürüm üretiyor.
 - Gerçek uygulama ekran görüntüsü depolarda yok (yalnızca ikonlar:
   `scryno/build/icon.png` 1024px, `redpather/static/img/rplogo.png` 1024px).
 
 ## Yaklaşımlar
 
-1. **Her ürünün kendi deposunda `docs/` klasörü + GitHub Pages (seçilen).**
+1. **Her ürünün kendi deposunda `docs/` klasörü (seçilen)**, sunucuya GitHub Actions ile
+   kopyalanır (önce GitHub Pages düşünülmüştü; kullanıcı kendi sunucusunu seçti).
    Site ürünle birlikte yaşar, sürüm bilgisi aynı depodan gelir, ek depo yok.
    Bedeli: Scryno sürüm iş akışına `paths-ignore` eklemek gerekir.
 2. Ayrı site depoları (`scryno-site`, `redpather-site`): ürün deposu temiz kalır ama
@@ -54,8 +57,6 @@ Kullanıcı 1. yaklaşımı seçti ("docs klasörüyle devam et").
 docs/
   index.html      # tek sayfa, statik içerik
   404.html
-  CNAME           # scryno.selimerdinc.com / redpather.selimerdinc.com
-  .nojekyll
   assets/
     style.css
     app.js        # sürüm bilgisi + kopyala butonu, küçük ve bağımsız
@@ -134,19 +135,33 @@ için Gemini API anahtarı SSS'de belirtilir *(kurucu kararı: ZIP `macos-latest
   böylece birleştirme yeni sürüm üretmez *(kurucu kararı)*.
 - README'lere web sitesi bağlantısı (bir satır; aynı `[skip ci]` birleştirmesinde).
 
+### Yayın (sunucu)
+
+- Her ürün deposunda `.github/workflows/site.yml` ("Siteyi yayınla"): `main`'e push'ta
+  `docs/**` değişince ve elle; `appleboy/scp-action` ile `docs/` içeriğini (`_test/` hariç)
+  `/var/www/<ürün>/` klasörüne kopyalar. Secret'lar: `SSH_HOST`, `SSH_USERNAME`, `SSH_KEY`
+  (VeloxCase ile aynı adlar; anahtar siteye özel yeni bir ed25519 anahtarı).
+- `deploy/site-kurulum.sh` (ürün deposunda, yayınlanmaz): `/var/www/<ürün>` oluşturur ve
+  `ubuntu`'ya verir, `/etc/nginx/sites-available/<ürün>.selimerdinc.com` yazar (statik `root`,
+  `try_files`, özel 404, güvenlik başlıkları, `assets/` için uzun önbellek, gzip), etkinleştirir,
+  `nginx -t` + reload, `certbot --nginx -d <ürün>.selimerdinc.com`.
+- Sunucu adresi yalnızca secret ve DNS'te; başka sunucuya geçiş = betiği orada çalıştır,
+  secret + A kaydını değiştir.
+
 ### Kullanıcının yapacakları
 
-1. Alan adı sağlayıcısında iki CNAME kaydı: `scryno` → `selimerdinc.github.io`,
-   `redpather` → `selimerdinc.github.io`.
-2. Her ürün deposunda Settings → Pages → "Deploy from a branch", `main` / `/docs`
-   (API ile açmayı deneyeceğim; olmazsa kullanıcı yapar), ardından "Enforce HTTPS".
-3. İstenirse gerçek ekran görüntüleri; gelene kadar CSS maket kullanılır.
+1. Cloudflare: `scryno` CNAME kaydını sil; `A scryno → 140.238.247.185` ve
+   `A redpather → 140.238.247.185`, turuncu bulut.
+2. Yeni anahtar (`ssh-keygen -t ed25519 -f ~/.ssh/site-deploy`), sunucuya ekle, iki depoya
+   üç secret.
+3. Sunucuda bir kez `sudo bash site-kurulum.sh <ürün>`.
+4. İstenirse gerçek ekran görüntüleri; gelene kadar CSS maket kullanılır.
 
 ## Teslim sırası
 
 1. Scryno deposu: `docs/` + `paths-ignore` → PR → onayla birleştir.
 2. Red Pather deposu: `docs/` → PR → onayla birleştir.
-3. Pages + DNS açılır, adresler doğrulanır.
+3. DNS + secret + sunucu kurulumu, ilk yayın, adresler doğrulanır.
 4. Ana site: kartlar ve bağlantılar → PR → onayla birleştir.
 
 ## Kurucuya bırakılanlar
