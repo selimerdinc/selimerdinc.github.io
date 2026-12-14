@@ -8,7 +8,7 @@
         {%- when 'education' -%}{%- assign type_label = 'Eğitim' -%}
         {%- else -%}{%- assign type_label = 'İş' -%}
       {%- endcase -%}
-      <li class="exp-row exp-{{ event.type | default: 'work' }}">
+      <li class="exp-row reveal exp-{{ event.type | default: 'work' }}">
         <p class="exp-date">{{ event.date }}</p>
         <div class="exp-body">
           <h3 class="exp-title">{{ event.title }} <span class="exp-type">{{ type_label }}</span></h3>

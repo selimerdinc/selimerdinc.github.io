@@ -19,6 +19,8 @@ test('mobilde taşma yok', async () => {
       const b = el.getBoundingClientRect();
       if (!b.width || !b.height) return false;
       if (el.closest('.sr-only')) return false;
+      // Karşılama ışığı bilinçli olarak taşar ve .landing (overflow: hidden) tarafından kırpılır.
+      if (el.closest('.landing-bg')) return false;
       return b.right > w + 1 || b.left < -1;
     }).map((el) => `${el.tagName}.${el.className} ${Math.round(el.getBoundingClientRect().right)}`);
     return { w, sw: document.documentElement.scrollWidth, bad: bad.slice(0, 5) };

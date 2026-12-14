@@ -15,7 +15,9 @@
   gap: 1.1rem;
   border-bottom: 1px solid $line;
   padding: 1.75rem 0;
-  transition: background 0.15s;
+  background-image: radial-gradient(300px circle at var(--mx, -999px) var(--my, -999px), rgba($accent, 0.11), transparent 70%);
+  transition: $reveal, background-color 0.2s;
+  transition-delay: calc(var(--d, 0) * 90ms), calc(var(--d, 0) * 90ms), 0s;
 
   @media (min-width: $sm) {
     grid-template-columns: 3.5rem minmax(0, 1fr) auto;
@@ -24,7 +26,11 @@
   }
 
   &:hover {
-    background: rgba(255, 255, 255, 0.025);
+    background-color: rgba(255, 255, 255, 0.02);
+
+    .project-logo {
+      transform: scale(1.07) rotate(-3deg);
+    }
 
     .project-name a {
       color: $accent-soft;
@@ -41,6 +47,7 @@
   height: 3rem;
   border-radius: 12px;
   object-fit: cover;
+  transition: transform 0.35s $ease;
 
   @media (min-width: $sm) {
     width: 3.5rem;

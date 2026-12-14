@@ -4,7 +4,7 @@
     <h2 class="section-title">{{ site.skills_title }}</h2>
     <div class="skill-grid">
       {% for language in site.data.skills-languages %}
-      <div class="skill-group">
+      <div class="skill-group reveal" style="--d: {{ forloop.index0 }}">
         <h3>{{ language.name }}</h3>
         <ul class="tags">
           {% for child in language.children %}<li>{{ child }}</li>{% endfor %}
@@ -15,7 +15,7 @@
       {%- assign parts = g | split: ":" -%}
       {%- assign tools = site.data.skills-tools | where: "category", parts[0] -%}
       {% if tools.size > 0 %}
-      <div class="skill-group">
+      <div class="skill-group reveal" style="--d: {{ forloop.index0 | plus: 2 }}">
         <h3>{{ parts[1] }}</h3>
         <ul class="tags">
           {% for tool in tools %}<li>{{ tool.name }}</li>{% endfor %}

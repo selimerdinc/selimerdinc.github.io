@@ -1,12 +1,12 @@
 <section id="projeler" class="section">
   <div class="wrap">
     <h2 class="section-title">{{ site.projects_title }}</h2>
-    <p class="section-lead">Test ekiplerinin günlük işini hızlandırmak için geliştirdiğim ürünler.</p>
+    <p class="section-lead reveal">Test ekiplerinin günlük işini hızlandırmak için geliştirdiğim ürünler.</p>
     <ul class="project-list">
       {% for project in site.data.projects %}
       {%- assign rel = nil -%}
       {%- if project.release_key -%}{%- assign rel = site.data.releases[project.release_key] -%}{%- endif -%}
-      <li class="project-row">
+      <li class="project-row reveal" style="--d: {{ forloop.index0 }}">
         {% if project.logo %}
         <img class="project-logo" src="{{ project.logo | relative_url }}" width="56" height="56" loading="lazy" decoding="async" alt="">
         {% else %}

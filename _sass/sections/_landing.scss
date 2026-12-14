@@ -6,9 +6,48 @@
   min-height: 100vh;
   min-height: 100svh;
   padding: 5rem 0 4rem;
-  background:
-    radial-gradient(60rem 30rem at 85% 10%, rgba($accent, 0.08), transparent 60%),
-    $bg;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Silik nokta ızgarası + yavaş kayan kırmızı ışık */
+.landing-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1.3px);
+    background-size: 26px 26px;
+    -webkit-mask-image: radial-gradient(ellipse 75% 65% at 65% 45%, #000 20%, transparent 75%);
+    mask-image: radial-gradient(ellipse 75% 65% at 65% 45%, #000 20%, transparent 75%);
+  }
+}
+
+.landing-glow {
+  position: absolute;
+  top: -14rem;
+  left: 45%;
+  width: 52rem;
+  height: 52rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba($accent, 0.17), transparent 62%);
+  animation: glow-drift 22s ease-in-out infinite alternate;
+}
+
+@keyframes glow-drift {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+
+  to {
+    transform: translate(-38%, 14rem) scale(1.15);
+  }
 }
 
 .landing-grid {
@@ -63,12 +102,11 @@
   font-size: 0.95rem;
 
   a {
+    @extend %grow-line;
     color: $muted;
-    text-decoration-color: transparent;
 
     &:hover {
       color: $text;
-      text-decoration-color: $accent;
     }
   }
 }
@@ -76,7 +114,7 @@
 /* Terminal */
 
 .terminal {
-  background: #0b0c0d;
+  background: rgba(11, 12, 13, 0.92);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 12px;
   box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(0, 0, 0, 0.4);
